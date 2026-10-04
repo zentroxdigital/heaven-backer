@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, CakeSlice, LayoutDashboard, LogOut, Menu, ReceiptText, ShoppingBag, User, UserPlus } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, LayoutDashboard, LogOut, Menu, ReceiptText, ShoppingBag, User, UserPlus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,11 +44,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="bg-[#2b1715] px-4 py-2 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-[#fff2e9] sm:text-[11px]">
+      <div className="bg-[#111111] px-4 py-2 text-center text-[10px] font-bold uppercase tracking-[0.2em] text-[#f5f0e0] sm:text-[11px]">
         <span className="hidden sm:inline">Freshly baked every day</span>
-        <span className="mx-3 hidden text-[#e97282] sm:inline">•</span>
+        <span className="mx-3 hidden text-primary sm:inline">•</span>
         Custom cakes for your sweetest moments
-        <span className="mx-3 hidden text-[#e97282] sm:inline">•</span>
+        <span className="mx-3 hidden text-primary sm:inline">•</span>
         <span className="hidden sm:inline">Delivery available in Feni</span>
       </div>
 
@@ -126,7 +127,7 @@ export function Navbar() {
 }
 
 function Brand() {
-  return <Link href="/" className="group flex items-center gap-2.5"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_25px_-10px_rgba(190,24,57,.75)] transition-transform group-hover:rotate-6"><CakeSlice className="h-5 w-5" /></span><span className="flex flex-col"><span className="text-sm font-black tracking-[0.22em] sm:text-base">RED CHERRY</span><span className="mt-0.5 text-[8px] font-extrabold uppercase tracking-[0.36em] text-primary">Artisan Bakery</span></span></Link>;
+  return <Link href="/" className="group flex items-center gap-2.5"><Image src="/logo.jpg" alt="Heaven Bakers" width={44} height={44} className="rounded-lg transition-transform group-hover:scale-105" /><span className="flex flex-col"><span className="text-sm font-black tracking-[0.18em] sm:text-base">HEAVEN</span><span className="mt-0.5 text-[8px] font-extrabold uppercase tracking-[0.36em] text-primary">Bakers</span></span></Link>;
 }
 
 function navClass(active: boolean) {

@@ -52,7 +52,7 @@ export default async function TrackOrderPage({ searchParams }: TrackOrderPagePro
           <Label htmlFor="phone">Phone Number</Label>
           <Input id="phone" name="phone" defaultValue={phone} className="mt-1.5 h-11 rounded-xl" placeholder="01XXXXXXXXX" required />
         </div>
-        <Button type="submit" size="lg" className="cherry-button h-11 gap-2"><Search className="h-4 w-4" /> Track</Button>
+        <Button type="submit" size="lg" className="brand-button h-11 gap-2"><Search className="h-4 w-4" /> Track</Button>
       </form>
 
       {notFoundMessage && (

@@ -72,10 +72,10 @@ export function HeroSlider() {
                 <div className="relative flex min-h-[360px] flex-col justify-center px-6 py-10 sm:px-9 lg:min-h-[440px] lg:px-12 xl:px-14">
                   <div className={cn("max-w-xl", index === selected && "animate-reveal-up")}>
                     <p className="section-heading flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />{slide.eyebrow}</p>
-                    <h1 className="display-heading mt-4 text-[clamp(2rem,3.6vw,3.25rem)] text-[#2b1715] dark:text-[#fff8f2]">{slide.title}</h1>
+                    <h1 className="display-heading mt-4 text-[clamp(2rem,3.6vw,3.25rem)] text-[#111111] dark:text-[#f5f0e0]">{slide.title}</h1>
                     <p className="mt-5 max-w-lg text-sm leading-7 text-[#6f5550] dark:text-[#cbb8b1]">{slide.description}</p>
                     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                      <Button asChild size="lg" className="cherry-button h-[48px] gap-2 px-6"><Link href={slide.href}>Explore the menu <ArrowUpRight className="h-4 w-4" /></Link></Button>
+                      <Button asChild size="lg" className="brand-button h-[48px] gap-2 px-6"><Link href={slide.href}>Explore the menu <ArrowUpRight className="h-4 w-4" /></Link></Button>
                       <Button asChild size="lg" variant="outline" className="h-[48px] rounded-full border-[#bfa8a0]/60 bg-white/35 px-6 font-bold backdrop-blur hover:bg-white/70 dark:bg-white/5 dark:hover:bg-white/10"><Link href="/contact">Plan a custom cake</Link></Button>
                     </div>
                     <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[11px] font-bold uppercase tracking-[0.13em] text-[#7b625d] dark:text-[#bda9a3]">
@@ -87,10 +87,10 @@ export function HeroSlider() {
 
                 <div className="relative min-h-[300px] overflow-hidden lg:m-2.5 lg:ml-0 lg:min-h-0 lg:rounded-[1.5rem]">
                   <Image src={slide.image} alt={slide.label} fill priority={index === 0} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2b1715]/40 via-transparent to-white/5" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/40 via-transparent to-white/5" />
                   <div className="glass-panel absolute left-4 top-4 rounded-2xl px-3.5 py-2.5 sm:left-6 sm:top-6">
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">Red Cherry favorite</p>
-                    <p className="mt-1 font-serif text-base font-semibold text-[#2b1715] dark:text-white">{slide.tone}</p>
+                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">Heaven Bakers favorite</p>
+                    <p className="mt-1 font-serif text-base font-semibold text-[#111111] dark:text-white">{slide.tone}</p>
                   </div>
                   <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white sm:bottom-6 sm:left-6 sm:right-6">
                     <div><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/70">Discover</p><p className="mt-1 font-serif text-xl font-semibold sm:text-2xl">{slide.label}</p></div>

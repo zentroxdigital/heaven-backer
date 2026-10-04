@@ -51,7 +51,7 @@ function getPageTitle(pathname: string) {
 }
 
 function initials(name?: string) {
-  return name?.split(" ").map((part) => part[0]).join("").toUpperCase().slice(0, 2) || "RC";
+  return name?.split(" ").map((part) => part[0]).join("").toUpperCase().slice(0, 2) || "HB";
 }
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -66,9 +66,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <CakeSlice className="h-5 w-5" />
           </span>
           <span>
-            <span className="block text-sm font-black tracking-[0.18em]">RED CHERRY</span>
-            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.26em] text-[#d9aaa3]">
-              Bakery Studio
+            <span className="block text-sm font-black tracking-[0.18em]">HEAVEN BAKERS</span>
+            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.26em] text-[#b0a090]">
+              Admin Studio
             </span>
           </span>
         </Link>
@@ -96,7 +96,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               onClick={onNavigate}
               className={cn(
                 "group flex items-center gap-3 rounded-2xl px-3 py-3 transition-all duration-200",
-                active ? "bg-[#fff4e9] text-[#321714] shadow-sm" : "text-[#c9aaa5] hover:bg-white/[0.06] hover:text-white"
+                active ? "bg-[#fff4e9] text-[#321714] shadow-sm" : "text-[#a09888] hover:bg-white/[0.06] hover:text-white"
               )}
             >
               <span className={cn("flex h-9 w-9 items-center justify-center rounded-xl transition-colors", active ? "bg-[#c51f3a] text-white" : "bg-white/[0.05] group-hover:bg-white/[0.08]")}>
@@ -113,7 +113,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="m-3 rounded-[1.35rem] border border-white/[0.08] bg-white/[0.045] p-2">
-        <Link href="/" target="_blank" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-[#c9aaa5] transition-colors hover:bg-white/[0.06] hover:text-white">
+        <Link href="/" target="_blank" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-[#a09888] transition-colors hover:bg-white/[0.06] hover:text-white">
           <ExternalLink className="h-4 w-4" />
           View live storefront
         </Link>
@@ -149,7 +149,7 @@ export function AdminTopbar() {
   return (
     <header className="hidden h-[76px] shrink-0 items-center justify-between border-b border-border/70 bg-background/80 px-8 backdrop-blur-xl lg:flex">
       <div>
-        <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-primary">Red Cherry / Admin</p>
+        <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-primary">Heaven Bakers / Admin</p>
         <h2 className="mt-1 text-sm font-bold">{getPageTitle(pathname)}</h2>
       </div>
       <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ export function AdminMobileHeader() {
     <header className="flex h-16 shrink-0 items-center justify-between border-b border-border/70 bg-background/90 px-4 backdrop-blur-xl lg:hidden">
       <Link href="/admin" className="flex items-center gap-2.5">
         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><CakeSlice className="h-4 w-4" /></span>
-        <span className="text-xs font-black tracking-[0.17em]">RED CHERRY</span>
+        <span className="text-xs font-black tracking-[0.17em]">HEAVEN BAKERS</span>
       </Link>
       <div className="flex items-center gap-1">
         <ThemeToggle />

@@ -59,7 +59,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       <section className="relative overflow-hidden border-b border-border/60 bg-[#f3e7dd]/60 py-14 sm:py-20 dark:bg-white/[0.025]">
         <div className="soft-grid pointer-events-none absolute inset-0 opacity-30" />
         <div className="luxury-container relative">
-          <p className="section-heading flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />The Red Cherry menu</p>
+          <p className="section-heading flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />The Heaven Bakers menu</p>
           <h1 className="display-heading mt-4 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">{filters.search ? `Sweet results for “${filters.search}”` : "Choose something delicious."}</h1>
           <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">Cakes, pastries, desserts and savory favorites—made fresh and ready for your next lovely moment.</p>
         </div>

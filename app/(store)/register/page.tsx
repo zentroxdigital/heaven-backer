@@ -38,7 +38,7 @@ export default function RegisterPage() {
   return (
     <div className="luxury-container flex min-h-[70vh] max-w-md items-center py-16 sm:py-24">
       <div className="w-full">
-        <p className="section-heading text-center">Join Red Cherry</p>
+        <p className="section-heading text-center">Join Heaven Bakers</p>
         <h1 className="display-heading mt-3 text-center text-4xl sm:text-5xl">Create your account.</h1>
         <p className="mt-3 text-center text-sm leading-6 text-muted-foreground">Keep every order and its status in one place.</p>
 
@@ -71,7 +71,7 @@ export default function RegisterPage() {
               <Input id="password" type="password" autoComplete="new-password" required minLength={8} placeholder="At least 8 characters" className="h-12 rounded-xl pl-11" value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
           </div>
-          <Button type="submit" size="lg" className="cherry-button h-12 w-full" disabled={loading}>
+          <Button type="submit" size="lg" className="brand-button h-12 w-full" disabled={loading}>
             {loading ? "Creating account..." : <>Create Account <ArrowRight className="ml-2 h-4 w-4" /></>}
           </Button>
         </form>

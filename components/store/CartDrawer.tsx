@@ -23,7 +23,7 @@ export function CartDrawer() {
 
         <div className="flex-1 overflow-y-auto py-4">
           {items.length === 0 ? (
-            <div className="mt-16 text-center"><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-primary"><ShoppingBag className="h-6 w-6" /></span><p className="mt-5 font-serif text-2xl font-semibold">Nothing sweet here yet.</p><p className="mt-2 text-sm text-muted-foreground">Add a bakery favorite to get started.</p><Button asChild className="cherry-button mt-6" onClick={closeDrawer}><Link href="/products">Explore the menu</Link></Button></div>
+            <div className="mt-16 text-center"><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-primary"><ShoppingBag className="h-6 w-6" /></span><p className="mt-5 font-serif text-2xl font-semibold">Nothing sweet here yet.</p><p className="mt-2 text-sm text-muted-foreground">Add a bakery favorite to get started.</p><Button asChild className="brand-button mt-6" onClick={closeDrawer}><Link href="/products">Explore the menu</Link></Button></div>
           ) : (
             <ul className="space-y-6">
               {items.map((item) => (
@@ -81,7 +81,7 @@ export function CartDrawer() {
               <span className="font-medium">{formatBDT(subtotal())}</span>
             </div>
             <Separator />
-            <Button asChild size="lg" className="cherry-button w-full" onClick={closeDrawer}>
+            <Button asChild size="lg" className="brand-button w-full" onClick={closeDrawer}>
               <Link href="/cart">View Bag &amp; Checkout</Link>
             </Button>
           </SheetFooter>

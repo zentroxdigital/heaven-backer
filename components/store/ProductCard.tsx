@@ -41,10 +41,10 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {discounted && <Badge className="rounded-full bg-primary px-2.5 py-1 text-[9px] font-black text-white">SAVE {discount}%</Badge>}
-          {!soldOut && product.stock <= 5 && <Badge className="rounded-full border border-white/50 bg-white/85 px-2.5 py-1 text-[9px] font-black text-[#2b1715] backdrop-blur">ONLY {product.stock} LEFT</Badge>}
+          {!soldOut && product.stock <= 5 && <Badge className="rounded-full border border-white/50 bg-white/85 px-2.5 py-1 text-[9px] font-black text-[#111111] backdrop-blur">ONLY {product.stock} LEFT</Badge>}
         </div>
-        <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`} className="absolute right-3 top-3 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-white/90 text-[#2b1715] opacity-0 shadow-md backdrop-blur transition-all group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight className="h-4 w-4" /></Link>
-        {soldOut && <div className="absolute inset-0 flex items-center justify-center bg-[#2b1715]/55 backdrop-blur-[2px]"><span className="rounded-full border border-white/25 bg-black/20 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white">Currently unavailable</span></div>}
+        <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`} className="absolute right-3 top-3 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-white/90 text-[#111111] opacity-0 shadow-md backdrop-blur transition-all group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight className="h-4 w-4" /></Link>
+        {soldOut && <div className="absolute inset-0 flex items-center justify-center bg-[#111111]/55 backdrop-blur-[2px]"><span className="rounded-full border border-white/25 bg-black/20 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white">Currently unavailable</span></div>}
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-3.5">

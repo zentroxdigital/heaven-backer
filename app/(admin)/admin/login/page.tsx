@@ -47,16 +47,16 @@ export default function AdminLoginPage() {
 
         <Link href="/" className="relative flex w-fit items-center gap-3">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#c51f3a] shadow-[0_16px_35px_-12px_rgba(197,31,58,.85)]"><CakeSlice className="h-5 w-5" /></span>
-          <span><span className="block text-sm font-black tracking-[0.2em]">RED CHERRY</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.26em] text-[#d9aaa3]">Bakery Studio</span></span>
+          <span><span className="block text-sm font-black tracking-[0.2em]">HEAVEN BAKERS</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.26em] text-[#b0a090]">Admin Studio</span></span>
         </Link>
 
         <div className="relative max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f2bbb4]"><Sparkles className="h-3.5 w-3.5" />Operations workspace</span>
           <h1 className="mt-7 font-serif text-5xl font-semibold leading-[1.04] xl:text-6xl">The heart of your bakery, all in one place.</h1>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-[#c9aaa5]">Manage the menu, follow every order and understand your store’s rhythm from a workspace made for Red Cherry.</p>
+          <p className="mt-6 max-w-lg text-sm leading-7 text-[#a09888]">Manage the menu, follow every order and understand your store’s rhythm from a workspace made for Heaven Bakers.</p>
         </div>
 
-        <div className="relative flex items-center gap-3 text-xs text-[#a98681]"><ShieldCheck className="h-4 w-4 text-emerald-400" />Secure staff access · Red Cherry Bakery</div>
+        <div className="relative flex items-center gap-3 text-xs text-[#807060]"><ShieldCheck className="h-4 w-4 text-emerald-400" />Secure staff access · Heaven Bakers</div>
       </section>
 
       <section className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-8 lg:min-h-0">
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
               <Label htmlFor="email" className="text-xs font-bold">Email address</Label>
               <div className="relative mt-2">
                 <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="email" type="email" autoComplete="email" required placeholder="admin@redcherry.com" className="h-12 rounded-xl bg-secondary/40 pl-11" value={email} onChange={(event) => setEmail(event.target.value)} />
+                <Input id="email" type="email" autoComplete="email" required placeholder="admin@heavenbakers.com" className="h-12 rounded-xl bg-secondary/40 pl-11" value={email} onChange={(event) => setEmail(event.target.value)} />
               </div>
             </div>
             <div>
@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-[11px] text-muted-foreground">Protected area for authorized Red Cherry staff only.</p>
+          <p className="mt-6 text-center text-[11px] text-muted-foreground">Protected area for authorized Heaven Bakers staff only.</p>
         </div>
       </section>
     </main>

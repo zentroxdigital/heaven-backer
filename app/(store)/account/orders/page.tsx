@@ -39,7 +39,7 @@ export default function MyOrdersPage() {
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-primary"><ShoppingBag className="h-6 w-6" /></span>
           <p className="mt-5 font-serif text-2xl font-semibold">Please sign in.</p>
           <p className="mt-2 text-sm text-muted-foreground">Sign in to see your order history.</p>
-          <Button asChild size="lg" className="cherry-button mt-6"><Link href="/login?redirect=/account/orders">Sign In</Link></Button>
+          <Button asChild size="lg" className="brand-button mt-6"><Link href="/login?redirect=/account/orders">Sign In</Link></Button>
         </div>
       </div>
     );
@@ -59,7 +59,7 @@ export default function MyOrdersPage() {
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-primary"><PackageOpen className="h-6 w-6" /></span>
             <p className="mt-5 font-serif text-2xl font-semibold">No orders yet.</p>
             <p className="mt-2 text-sm text-muted-foreground">Once you place an order, it will show up here.</p>
-            <Button asChild size="lg" className="cherry-button mt-6"><Link href="/products">Browse the menu</Link></Button>
+            <Button asChild size="lg" className="brand-button mt-6"><Link href="/products">Browse the menu</Link></Button>
           </div>
         ) : (
           data?.data.map((order) => (

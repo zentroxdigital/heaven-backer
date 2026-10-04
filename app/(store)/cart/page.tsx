@@ -16,7 +16,7 @@ export default function CartPage() {
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-primary"><ShoppingBag className="h-7 w-7" strokeWidth={1.5} /></span>
         <h1 className="display-heading mt-7 text-4xl">Your bag is waiting for something sweet.</h1>
         <p className="mt-3 text-sm text-muted-foreground">Explore today&apos;s bakery menu and add a favorite.</p>
-        <Button asChild size="lg" className="cherry-button mt-8">
+        <Button asChild size="lg" className="brand-button mt-8">
           <Link href="/products">Continue Shopping</Link>
         </Button>
       </div></div>
@@ -100,7 +100,7 @@ export default function CartPage() {
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Delivery charge calculated at checkout.</p>
 
-          <Button asChild size="lg" className="cherry-button mt-6 w-full">
+          <Button asChild size="lg" className="brand-button mt-6 w-full">
             <Link href="/checkout">Proceed to Checkout</Link>
           </Button>
         </div>

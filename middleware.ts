@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 
 const ADMIN_LOGIN_PATH = "/admin/login";
-const COOKIE_NAME = process.env.AUTH_COOKIE_NAME || "red_cherry_session";
+const COOKIE_NAME = process.env.AUTH_COOKIE_NAME || "heaven_bakers_session";
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || "");
 
 function loginRedirect(request: NextRequest): NextResponse {
@@ -30,8 +30,8 @@ export async function middleware(request: NextRequest) {
   try {
     await jwtVerify(token, JWT_SECRET, {
       algorithms: ["HS256"],
-      issuer: "red-cherry-api",
-      audience: "red-cherry-web",
+      issuer: "heaven-bakers-api",
+      audience: "heaven-bakers-web",
     });
 
     return NextResponse.next();

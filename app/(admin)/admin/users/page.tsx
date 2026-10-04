@@ -48,7 +48,7 @@ export default function AdminUsersPage() {
 
   return (
     <div className="space-y-7">
-      <AdminPageHeader eyebrow="People & permissions" title="Customer directory" description="View customer accounts and manage staff access to Red Cherry operations." />
+      <AdminPageHeader eyebrow="People & permissions" title="Customer directory" description="View customer accounts and manage staff access to Heaven Bakers operations." />
 
       <div className="flex flex-col gap-3 rounded-[1.35rem] border border-border/70 bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">

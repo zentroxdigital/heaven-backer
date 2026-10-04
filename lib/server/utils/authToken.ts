@@ -2,8 +2,8 @@ import { jwtVerify, SignJWT } from "jose";
 import { env } from "../config/env";
 import { ApiError } from "./ApiError";
 
-const JWT_ISSUER = "red-cherry-api";
-const JWT_AUDIENCE = "red-cherry-web";
+const JWT_ISSUER = "heaven-bakers-api";
+const JWT_AUDIENCE = "heaven-bakers-web";
 
 export function getAuthCookieName(): string {
   return env.authCookieName;

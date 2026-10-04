@@ -56,7 +56,7 @@ export default function AdminDashboardPage() {
           Array.from({ length: 4 }).map((_, index) => <Skeleton key={index} className="h-36 rounded-[1.4rem]" />)
         ) : (
           <>
-            <StatCard label="Total revenue" value={formatBDT(stats.totalRevenue)} icon={CircleDollarSign} hint="All completed store orders" tone="cherry" />
+            <StatCard label="Total revenue" value={formatBDT(stats.totalRevenue)} icon={CircleDollarSign} hint="All completed store orders" tone="gold" />
             <StatCard label="Total orders" value={stats.totalOrders} icon={ShoppingBag} hint="Orders placed to date" tone="amber" />
             <StatCard label="Low stock" value={stats.lowStockItems} icon={AlertTriangle} hint="Products needing attention" tone="plum" />
             <StatCard label="Active customers" value={stats.activeCustomers} icon={Users2} hint="Your growing community" tone="green" />
@@ -100,13 +100,13 @@ export default function AdminDashboardPage() {
 
         <aside className="rounded-[1.6rem] bg-[#321714] p-5 text-[#fff8f0] shadow-[0_18px_45px_rgba(50,23,20,.18)] dark:border dark:border-white/[0.08] sm:p-6">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c51f3a]"><Sparkles className="h-5 w-5" /></span>
-          <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d9aaa3]">Quick actions</p>
+          <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0a090]">Quick actions</p>
           <h2 className="mt-2 font-serif text-2xl font-semibold">Keep the bakery moving.</h2>
           <div className="mt-6 space-y-2">
             {QUICK_ACTIONS.map((action) => (
               <Link key={action.href} href={action.href} className="group flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.045] p-3 transition-colors hover:bg-white/[0.09]">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.07] text-[#ff95a6]"><action.icon className="h-[18px] w-[18px]" /></span>
-                <span className="min-w-0 flex-1"><span className="block text-xs font-bold">{action.label}</span><span className="mt-0.5 block text-[10px] text-[#a98681]">{action.caption}</span></span>
+                <span className="min-w-0 flex-1"><span className="block text-xs font-bold">{action.label}</span><span className="mt-0.5 block text-[10px] text-[#807060]">{action.caption}</span></span>
                 <ArrowRight className="h-4 w-4 text-[#765652] transition-transform group-hover:translate-x-1 group-hover:text-white" />
               </Link>
             ))}

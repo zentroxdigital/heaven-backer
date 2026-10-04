@@ -1,7 +1,7 @@
 export const WHATSAPP_NUMBER = "8801822478679";
 export const SHOP_PHONE_NUMBERS = ["+880 1822-478679"];
 export const SHOP_ADDRESS = "Feni, Bangladesh";
-export const SHOP_EMAIL = "hello@redcherrybakery.com";
+export const SHOP_EMAIL = "hello@heavenbakers.com";
 
 // Replace these fallback URLs through Vercel environment variables as soon as
 // the client provides the final Google Maps share link and Instagram profile.

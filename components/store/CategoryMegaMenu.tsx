@@ -67,7 +67,7 @@ export function CategoryMegaMenu() {
                 <Sparkles className="h-4 w-4" />
               </span>
               <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.24em] text-white/65">
-                The Red Cherry Menu
+                The Heaven Bakers Menu
               </p>
               <h3 className="mt-3 font-serif text-[2rem] font-semibold leading-[1.05]">
                 Choose your kind of joy.

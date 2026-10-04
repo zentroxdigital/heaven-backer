@@ -78,6 +78,6 @@ export const useCartStore = create<CartState>()(
       subtotal: () => get().items.reduce((sum, i) => sum + i.price * i.quantity, 0),
       totalItems: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
     }),
-    { name: "red-cherry-bakery-cart" }
+    { name: "heaven-bakers-cart" }
   )
 );

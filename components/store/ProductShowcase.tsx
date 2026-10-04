@@ -38,7 +38,7 @@ export function ProductShowcase() {
       <div className="luxury-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="section-heading flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />Fresh from Red Cherry</p>
+            <p className="section-heading flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />Fresh from Heaven Bakers</p>
             <h2 className="display-heading mt-3 text-3xl sm:text-4xl lg:text-[2.75rem]">The treats everyone is talking about.</h2>
             <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Explore customer favorites and fresh additions, made to turn ordinary moments into something delicious.</p>
           </div>
@@ -67,7 +67,7 @@ function EmptyBakeryMenu() {
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-primary"><CakeSlice className="h-5 w-5" /></span>
         <h3 className="mt-6 font-serif text-2xl font-semibold sm:text-3xl">Our online menu is being prepared.</h3>
         <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">We are adding fresh bakery items now. Message us for today&apos;s available cakes, pastries and custom orders.</p>
-        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Red Cherry Bakery, what is available today?")}`} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" />Ask on WhatsApp</a>
+        <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Heaven Bakers, what is available today?")}`} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-bold text-white"><MessageCircle className="h-4 w-4" />Ask on WhatsApp</a>
       </div>
       <div className="relative min-h-[300px] lg:min-h-[380px]"><Image src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=85&w=1400&auto=format&fit=crop" alt="Fresh bakery selection" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" /></div>
     </div>

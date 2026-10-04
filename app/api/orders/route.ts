@@ -246,7 +246,7 @@ export async function POST(request: NextRequest) {
                 address:
                   fulfillmentMethod === "delivery"
                     ? customer.address!
-                    : "Shop Pickup - Red Cherry",
+                    : "Shop Pickup - Heaven Bakers",
                 city:
                   fulfillmentMethod === "delivery"
                     ? selectedDeliveryArea!.name

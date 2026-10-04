@@ -60,7 +60,7 @@ export default function ContactPage() {
 
     const inquiryLabel = INQUIRY_TYPES.find((type) => type.id === inquiryType)?.label ?? "General Inquiry";
     const message = [
-      "Hi Red Cherry Bakery,",
+      "Hi Heaven Bakers,",
       "",
       `Inquiry: ${inquiryLabel}`,
       `Name: ${form.name.trim()}`,
@@ -111,7 +111,7 @@ export default function ContactPage() {
                   className="h-full w-full border-0 grayscale opacity-90 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Red Cherry Bakery location in Feni"
+                  title="Heaven Bakers location in Feni"
                 />
                 <a
                   href={GOOGLE_MAP_URL}
@@ -217,7 +217,7 @@ export default function ContactPage() {
                   <Instagram className="h-3.5 w-3.5" /> Instagram
                 </a>
                 <a
-                  href={createWhatsAppUrl("Hi Red Cherry Bakery, I have a question.")}
+                  href={createWhatsAppUrl("Hi Heaven Bakers, I have a question.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-emerald-700 sm:flex-none"

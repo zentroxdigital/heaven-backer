@@ -140,7 +140,7 @@ export default function CheckoutPage() {
                     <RadioGroupItem value="pickup" className="mt-1" />
                     <span className="flex gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600"><Store className="h-5 w-5" /></span>
-                      <span><span className="block text-sm font-bold">Shop Pickup</span><span className="mt-1 block text-xs leading-5 text-muted-foreground">Collect from Red Cherry with no delivery fee.</span></span>
+                      <span><span className="block text-sm font-bold">Shop Pickup</span><span className="mt-1 block text-xs leading-5 text-muted-foreground">Collect from Heaven Bakers with no delivery fee.</span></span>
                     </span>
                   </label>
                 </RadioGroup>
@@ -194,7 +194,7 @@ export default function CheckoutPage() {
               ) : (
                 <div className="sm:col-span-2 flex gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900 dark:border-emerald-900/50 dark:bg-emerald-950/25 dark:text-emerald-200">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0" />
-                  <div><p className="text-sm font-bold">Pickup from Red Cherry</p><p className="mt-1 text-xs leading-5 opacity-75">We will confirm when your order is ready. Delivery charge is free for shop pickup.</p></div>
+                  <div><p className="text-sm font-bold">Pickup from Heaven Bakers</p><p className="mt-1 text-xs leading-5 opacity-75">We will confirm when your order is ready. Delivery charge is free for shop pickup.</p></div>
                 </div>
               )}
               <div className="sm:col-span-2">
@@ -272,7 +272,7 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <Button type="submit" size="lg" className="cherry-button mt-6 w-full" disabled={submitting || items.length === 0 || (fulfillmentMethod === "delivery" && !selectedDeliveryArea)}>
+          <Button type="submit" size="lg" className="brand-button mt-6 w-full" disabled={submitting || items.length === 0 || (fulfillmentMethod === "delivery" && !selectedDeliveryArea)}>
             {submitting ? "Placing Order..." : "Place Order"}
           </Button>
         </div>

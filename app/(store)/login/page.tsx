@@ -58,13 +58,13 @@ export default function LoginPage() {
               <Input id="password" type="password" autoComplete="current-password" required placeholder="Enter your password" className="h-12 rounded-xl pl-11" value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
           </div>
-          <Button type="submit" size="lg" className="cherry-button h-12 w-full" disabled={loading}>
+          <Button type="submit" size="lg" className="brand-button h-12 w-full" disabled={loading}>
             {loading ? "Signing in..." : <>Sign In <ArrowRight className="ml-2 h-4 w-4" /></>}
           </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          New to Red Cherry? <Link href="/register" className="font-semibold text-primary hover:underline">Create an account</Link>
+          New to Heaven Bakers? <Link href="/register" className="font-semibold text-primary hover:underline">Create an account</Link>
         </p>
       </div>
     </div>

@@ -25,7 +25,7 @@ export const env = {
 
   jwtSecret: process.env.JWT_SECRET || "",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
-  authCookieName: process.env.AUTH_COOKIE_NAME || "red_cherry_session",
+  authCookieName: process.env.AUTH_COOKIE_NAME || "heaven_bakers_session",
   authCookieMaxAgeMs: Number(process.env.AUTH_COOKIE_MAX_AGE_MS) || 7 * 24 * 60 * 60 * 1000,
   get authCookieSameSite() {
     return getAuthCookieSameSite();
@@ -40,7 +40,7 @@ export const env = {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || "",
     apiKey: process.env.CLOUDINARY_API_KEY || "",
     apiSecret: process.env.CLOUDINARY_API_SECRET || "",
-    folder: process.env.CLOUDINARY_FOLDER || "red-cherry/products",
+    folder: process.env.CLOUDINARY_FOLDER || "heaven-bakers/products",
   },
 
   rateLimitWindowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 900000,

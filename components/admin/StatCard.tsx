@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TONES = {
-  cherry: "bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300",
+  gold: "bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300",
   amber: "bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300",
   plum: "bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/40 dark:text-fuchsia-300",
   green: "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300",
@@ -13,7 +13,7 @@ export function StatCard({
   value,
   icon: Icon,
   hint,
-  tone = "cherry",
+  tone = "gold",
 }: {
   label: string;
   value: string | number;

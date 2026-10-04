@@ -140,7 +140,7 @@ export function AddToCartPanel({ product }: { product: Product }) {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Button size="lg" variant="outline" disabled={unavailable || priceUnresolved} onClick={addToCart} className="h-[52px] rounded-full border-foreground/20 font-bold"><ShoppingBag className="mr-2 h-4 w-4" />Add to bag</Button>
-        <Button size="lg" disabled={unavailable || priceUnresolved} onClick={buyNow} className="cherry-button h-[52px]"><Zap className="mr-2 h-4 w-4" />Buy now</Button>
+        <Button size="lg" disabled={unavailable || priceUnresolved} onClick={buyNow} className="brand-button h-[52px]"><Zap className="mr-2 h-4 w-4" />Buy now</Button>
       </div>
     </div>
   );

@@ -70,7 +70,7 @@ export default function AdminDeliveryAreasPage() {
       <AdminPageHeader
         eyebrow="Fulfilment settings"
         title="Delivery areas"
-        description="Control exactly where Red Cherry delivers, what each area costs and which locations customers can currently select."
+        description="Control exactly where Heaven Bakers delivers, what each area costs and which locations customers can currently select."
         action={
           <Button onClick={openCreate} className="h-11 w-full rounded-full px-5 sm:w-auto">
             <Plus className="mr-2 h-4 w-4" /> Add Area

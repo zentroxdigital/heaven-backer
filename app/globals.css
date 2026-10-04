@@ -4,48 +4,48 @@
 
 @layer base {
   :root {
-    --background: 30 100% 98%;
-    --foreground: 12 27% 12%;
-    --card: 30 100% 99%;
-    --card-foreground: 12 27% 12%;
-    --popover: 30 100% 99%;
-    --popover-foreground: 12 27% 12%;
-    --primary: 350 73% 45%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 24 44% 94%;
-    --secondary-foreground: 12 27% 16%;
-    --muted: 26 35% 94%;
-    --muted-foreground: 16 12% 42%;
-    --accent: 351 57% 94%;
-    --accent-foreground: 350 73% 36%;
+    --background: 40 33% 98%;
+    --foreground: 40 10% 10%;
+    --card: 40 33% 99%;
+    --card-foreground: 40 10% 10%;
+    --popover: 40 33% 99%;
+    --popover-foreground: 40 10% 10%;
+    --primary: 48 96% 46%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 40 30% 93%;
+    --secondary-foreground: 40 10% 14%;
+    --muted: 40 20% 93%;
+    --muted-foreground: 40 8% 42%;
+    --accent: 48 50% 92%;
+    --accent-foreground: 48 80% 30%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 24 25% 87%;
-    --input: 24 25% 87%;
-    --ring: 350 73% 45%;
+    --border: 40 18% 86%;
+    --input: 40 18% 86%;
+    --ring: 48 96% 46%;
     --radius: 1rem;
   }
 
   .dark {
-    --background: 12 22% 7%;
-    --foreground: 30 45% 96%;
-    --card: 12 20% 10%;
-    --card-foreground: 30 45% 96%;
-    --popover: 12 20% 10%;
-    --popover-foreground: 30 45% 96%;
-    --primary: 350 72% 56%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 12 15% 15%;
-    --secondary-foreground: 30 45% 96%;
-    --muted: 12 15% 15%;
-    --muted-foreground: 24 14% 68%;
-    --accent: 350 35% 18%;
-    --accent-foreground: 350 72% 72%;
+    --background: 40 8% 7%;
+    --foreground: 40 30% 96%;
+    --card: 40 8% 10%;
+    --card-foreground: 40 30% 96%;
+    --popover: 40 8% 10%;
+    --popover-foreground: 40 30% 96%;
+    --primary: 48 100% 50%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 40 8% 15%;
+    --secondary-foreground: 40 30% 96%;
+    --muted: 40 8% 15%;
+    --muted-foreground: 40 10% 68%;
+    --accent: 48 30% 16%;
+    --accent-foreground: 48 90% 65%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 12 13% 20%;
-    --input: 12 13% 20%;
-    --ring: 350 72% 56%;
+    --border: 40 8% 20%;
+    --input: 40 8% 20%;
+    --ring: 48 100% 50%;
   }
 
   * { @apply border-border; }
@@ -58,8 +58,8 @@
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     background-image:
-      radial-gradient(circle at 10% -10%, rgba(201, 31, 59, 0.08), transparent 28rem),
-      radial-gradient(circle at 95% 18%, rgba(241, 167, 112, 0.09), transparent 24rem);
+      radial-gradient(circle at 10% -10%, rgba(245, 197, 24, 0.07), transparent 28rem),
+      radial-gradient(circle at 95% 18%, rgba(245, 197, 24, 0.05), transparent 24rem);
     background-attachment: fixed;
   }
 
@@ -72,10 +72,10 @@
   .luxury-container { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10; }
   .section-heading { @apply text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary; }
   .display-heading { @apply font-serif font-semibold leading-[1.05] tracking-[-0.02em]; }
-  .glass-panel { @apply border border-white/60 bg-white/75 shadow-[0_10px_30px_-20px_rgba(67,34,24,0.25)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]; }
-  .surface-card { @apply rounded-[1.5rem] border border-border/70 bg-card shadow-[0_8px_26px_-20px_rgba(67,34,24,0.3)]; }
-  .interactive-card { @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_12px_32px_-22px_rgba(190,24,57,0.22)]; }
-  .cherry-button { @apply rounded-full bg-primary px-6 font-bold text-primary-foreground shadow-[0_8px_20px_-12px_rgba(190,24,57,0.6)] transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_10px_24px_-12px_rgba(190,24,57,0.7)] active:translate-y-0; }
+  .glass-panel { @apply border border-white/60 bg-white/75 shadow-[0_10px_30px_-20px_rgba(20,18,10,0.2)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]; }
+  .surface-card { @apply rounded-[1.5rem] border border-border/70 bg-card shadow-[0_8px_26px_-20px_rgba(20,18,10,0.25)]; }
+  .interactive-card { @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_12px_32px_-22px_rgba(245,197,24,0.25)]; }
+  .brand-button { @apply rounded-full bg-primary px-6 font-bold text-primary-foreground shadow-[0_8px_20px_-12px_rgba(245,197,24,0.5)] transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_10px_24px_-12px_rgba(245,197,24,0.6)] active:translate-y-0; }
   .soft-grid {
     background-image: linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
     background-size: 42px 42px;

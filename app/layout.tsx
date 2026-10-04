@@ -8,18 +8,18 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700
 
 export const metadata: Metadata = {
   title: {
-    default: "Red Cherry Bakery — Freshly Baked Happiness",
-    template: "%s | Red Cherry Bakery",
+    default: "Heaven Bakers — Freshly Baked Happiness",
+    template: "%s | Heaven Bakers",
   },
   description:
-    "Red Cherry Bakery offers freshly baked cakes, pastries, desserts and savory treats for every celebration.",
+    "Heaven Bakers offers freshly baked cakes, pastries, desserts and savory treats for every celebration.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={poppins.variable}>
-        <NextTopLoader color="#c91f3b" height={3} showSpinner={false} shadow={false} />
+        <NextTopLoader color="#e5b800" height={3} showSpinner={false} shadow={false} />
         <Providers>{children}</Providers>
       </body>
     </html>

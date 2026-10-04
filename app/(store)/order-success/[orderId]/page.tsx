@@ -100,7 +100,7 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
           <p className="text-muted-foreground">{isPickup ? "Pickup Contact" : "Delivering To"}</p>
           <p className="mt-1">{order.customer.name}</p>
           <p className="text-muted-foreground">{order.customer.phone}</p>
-          <p className="text-muted-foreground">{isPickup ? "Red Cherry shop" : `${order.customer.address}, ${order.deliveryArea?.name ?? order.customer.city}`}</p>
+          <p className="text-muted-foreground">{isPickup ? "Heaven Bakers shop" : `${order.customer.address}, ${order.deliveryArea?.name ?? order.customer.city}`}</p>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
         </Button>
         <Button asChild size="lg" className="flex-1 gap-2 rounded-full bg-[#25D366] text-white hover:bg-[#25D366]/90">
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Red Cherry Bakery, I need help with my order ${order.orderId}`)}`}
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Heaven Bakers, I need help with my order ${order.orderId}`)}`}
             target="_blank"
             rel="noopener noreferrer"
           >
