@@ -60,7 +60,7 @@ export function CategoryFormDialog({ open, onOpenChange, category }: CategoryFor
       <DialogContent className="max-w-xl rounded-[1.6rem] border-border/70 p-6 sm:p-7">
         <DialogHeader>
           <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">Menu collection</p>
-          <DialogTitle className="font-serif text-2xl">{isEditing ? "Edit category" : "Add category"}</DialogTitle>
+          <DialogTitle className="font-sans text-2xl">{isEditing ? "Edit category" : "Add category"}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">

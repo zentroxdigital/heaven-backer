@@ -37,10 +37,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="luxury-container flex min-h-[70vh] max-w-md items-center py-16 sm:py-24">
+    <div className="site-container flex min-h-[70vh] max-w-md items-center py-16 sm:py-24">
       <div className="w-full">
-        <p className="section-heading text-center">Welcome back</p>
-        <h1 className="display-heading mt-3 text-center text-4xl sm:text-5xl">Sign in to your account.</h1>
+        <p className="section-label text-center">Welcome back</p>
+        <h1 className="section-title mt-3 text-center text-4xl sm:text-5xl">Sign in to your account.</h1>
         <p className="mt-3 text-center text-sm leading-6 text-muted-foreground">See your past orders and track new ones from one place.</p>
 
         <form onSubmit={handleSubmit} className="surface-card mt-9 space-y-5 p-6 sm:p-8">

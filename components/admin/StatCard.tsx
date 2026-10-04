@@ -22,7 +22,7 @@ export function StatCard({
   tone?: keyof typeof TONES;
 }) {
   return (
-    <div className="group rounded-[1.4rem] border border-border/70 bg-card p-5 shadow-[0_8px_30px_rgba(64,35,29,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(64,35,29,0.08)] dark:shadow-none">
+    <div className="group rounded-[1.4rem] border border-border/70 bg-card p-5 shadow-[0_8px_30px_rgba(0,0,0,.04)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(0,0,0,.06)] dark:shadow-none">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted-foreground">{label}</p>

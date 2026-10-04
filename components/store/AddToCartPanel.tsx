@@ -131,7 +131,7 @@ export function AddToCartPanel({ product }: { product: Product }) {
 
       <div>
         <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">Quantity</p>
-        <div className="flex h-12 w-fit items-center rounded-full border border-border bg-card px-1">
+        <div className="flex h-12 w-fit items-center rounded-lg border border-border bg-card px-1">
           <button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity <= 1} className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent disabled:opacity-25" aria-label="Decrease quantity"><Minus className="h-4 w-4" /></button>
           <span className="w-10 text-center text-sm font-black">{quantity}</span>
           <button type="button" onClick={() => setQuantity((value) => Math.min(product.stock, value + 1))} disabled={quantity >= product.stock} className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-accent disabled:opacity-25" aria-label="Increase quantity"><Plus className="h-4 w-4" /></button>
@@ -139,7 +139,7 @@ export function AddToCartPanel({ product }: { product: Product }) {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Button size="lg" variant="outline" disabled={unavailable || priceUnresolved} onClick={addToCart} className="h-[52px] rounded-full border-foreground/20 font-bold"><ShoppingBag className="mr-2 h-4 w-4" />Add to bag</Button>
+        <Button size="lg" variant="outline" disabled={unavailable || priceUnresolved} onClick={addToCart} className="h-[52px] rounded-lg border-foreground/20 font-bold"><ShoppingBag className="mr-2 h-4 w-4" />Add to bag</Button>
         <Button size="lg" disabled={unavailable || priceUnresolved} onClick={buyNow} className="brand-button h-[52px]"><Zap className="mr-2 h-4 w-4" />Buy now</Button>
       </div>
     </div>

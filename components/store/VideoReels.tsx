@@ -17,17 +17,17 @@ export function VideoReels() {
   if (reels.length === 0) return null;
 
   return (
-    <section className="luxury-container py-14 sm:py-20">
+    <section className="site-container py-14 sm:py-20">
       <div className="mb-8">
-        <p className="section-heading">Behind the bakes</p>
-        <h2 className="display-heading mt-2.5 text-3xl sm:text-4xl">See the sweetness come together.</h2>
+        <p className="section-label">Behind the bakes</p>
+        <h2 className="section-title mt-2.5 text-3xl sm:text-4xl">See the sweetness come together.</h2>
       </div>
       <div className="flex gap-4 overflow-x-auto pb-4">
         {reels.map((product) => (
           <Link
             key={product._id}
             href={`/product/${product.slug}`}
-            className="group relative aspect-[9/16] w-48 shrink-0 overflow-hidden rounded-[1.5rem] bg-secondary sm:w-56"
+            className="group relative aspect-[9/16] w-48 shrink-0 overflow-hidden rounded-xl bg-secondary sm:w-56"
           >
             <video
               src={product.videoUrl}

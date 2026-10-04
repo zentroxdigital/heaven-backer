@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function OrderSuccessLoading() {
   return (
-    <div className="luxury-container max-w-3xl py-16">
+    <div className="site-container max-w-3xl py-16">
       <div className="flex flex-col items-center text-center">
         <Skeleton className="h-12 w-12 rounded-full" />
         <Skeleton className="mt-4 h-8 w-72" />

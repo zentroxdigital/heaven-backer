@@ -35,11 +35,11 @@ export default async function TrackOrderPage({ searchParams }: TrackOrderPagePro
   }
 
   return (
-    <div className="luxury-container max-w-2xl py-16 sm:py-24">
+    <div className="site-container max-w-2xl py-16 sm:py-24">
       <div className="text-center">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent text-primary"><PackageSearch className="h-7 w-7" strokeWidth={1.5} /></span>
-        <p className="section-heading mt-6">Order tracking</p>
-        <h1 className="display-heading mt-3 text-4xl sm:text-5xl">Track your order.</h1>
+        <p className="section-label mt-6">Order tracking</p>
+        <h1 className="section-title mt-3 text-4xl sm:text-5xl">Track your order.</h1>
         <p className="mt-3 text-sm text-muted-foreground">Enter your Order Number and phone number to see the latest status.</p>
       </div>
 

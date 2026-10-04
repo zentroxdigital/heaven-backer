@@ -56,7 +56,7 @@ export function DeliveryAreaFormDialog({ open, onOpenChange, area }: DeliveryAre
       <DialogContent className="max-w-lg rounded-[1.6rem] border-border/70 p-6 sm:p-7">
         <DialogHeader>
           <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">Delivery settings</p>
-          <DialogTitle className="font-serif text-2xl">{isEditing ? "Edit delivery area" : "Add delivery area"}</DialogTitle>
+          <DialogTitle className="font-sans text-2xl">{isEditing ? "Edit delivery area" : "Add delivery area"}</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-5">

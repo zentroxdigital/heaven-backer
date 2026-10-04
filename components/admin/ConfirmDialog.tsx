@@ -26,7 +26,7 @@ export function ConfirmDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-[1.6rem] border-border/70 p-6 sm:p-7">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl">{title}</DialogTitle>
+          <DialogTitle className="font-sans text-2xl">{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <DialogFooter>

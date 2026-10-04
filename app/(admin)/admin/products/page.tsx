@@ -69,7 +69,7 @@ export default function AdminProductsPage() {
         </Button>}
       />
 
-      <div className="flex flex-col gap-3 rounded-[1.35rem] border border-border/70 bg-card p-3 shadow-[0_8px_30px_rgba(64,35,29,.035)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-[1.35rem] border border-border/70 bg-card p-3 shadow-[0_8px_30px_rgba(0,0,0,.03)] sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:max-w-md">
           <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input placeholder="Search by name or product code..." className="h-11 rounded-xl border-0 bg-secondary/60 pl-11 shadow-none focus-visible:ring-1 focus-visible:ring-primary" value={search} onChange={(e) => setSearch(e.target.value)} />
@@ -80,7 +80,7 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_10px_35px_rgba(64,35,29,.04)]">
+      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_10px_35px_rgba(0,0,0,.04)]">
         <div className="overflow-x-auto px-2 pb-2 sm:px-4">
         <Table>
           <TableHeader>

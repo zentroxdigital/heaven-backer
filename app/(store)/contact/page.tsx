@@ -89,7 +89,7 @@ export default function ContactPage() {
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
             <Sparkles className="h-3.5 w-3.5" /> Get in Touch
           </span>
-          <h1 className="display-heading mt-4 text-5xl text-foreground sm:text-6xl">
+          <h1 className="section-title mt-4 text-5xl text-foreground sm:text-6xl">
             We&apos;d love to hear from you
           </h1>
           <p className="mt-4 text-base text-muted-foreground">

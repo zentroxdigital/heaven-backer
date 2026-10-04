@@ -26,7 +26,7 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[#222] bg-[#111111] text-[#e8e0d8]">
       <div className="border-b border-white/10 bg-black/10">
-        <div className="luxury-container flex flex-col items-center justify-between gap-5 px-4 py-8 lg:flex-row md:px-8">
+        <div className="site-container flex flex-col items-center justify-between gap-5 px-4 py-8 lg:flex-row md:px-8">
           <div className="space-y-1 text-center lg:text-left">
             <Badge className="mb-1 border border-primary/30 bg-primary/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-primary">
               <Sparkles className="mr-1 inline h-3 w-3" /> Heaven Bakers Updates
@@ -43,7 +43,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="luxury-container relative z-10 grid gap-9 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
+      <div className="site-container relative z-10 grid gap-9 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
         <div className="space-y-4">
           <Link href="/" className="flex items-center gap-2.5">
             <Image src="/logo.jpg" alt="Heaven Bakers" width={44} height={44} className="rounded-lg" />
@@ -93,7 +93,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="luxury-container flex items-center justify-between px-4 py-4 text-xs text-[#807060] md:px-8">
+        <div className="site-container flex items-center justify-between px-4 py-4 text-xs text-[#807060] md:px-8">
           <p>&copy; {year} <span className="font-bold text-[#d4c8b8]">Heaven Bakers</span>. All rights reserved.</p>
           <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="flex items-center gap-1 hover:text-white"><ArrowUp className="h-3.5 w-3.5" /> Top</button>
         </div>

@@ -97,7 +97,7 @@ export default function AdminOrdersPage() {
         </Select>
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_10px_35px_rgba(64,35,29,.04)]">
+      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_10px_35px_rgba(0,0,0,.04)]">
         <div className="overflow-x-auto px-2 pb-2 sm:px-4">
         <Table>
           <TableHeader>

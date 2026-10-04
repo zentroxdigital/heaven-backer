@@ -47,14 +47,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const categoryName = typeof product.category === "object" ? product.category.name : undefined;
 
   return (
-    <div className="luxury-container py-8 sm:py-12">
+    <div className="site-container py-8 sm:py-12">
       <nav className="mb-7 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground"><Link href="/">Home</Link><ChevronRight className="h-3 w-3" /><Link href="/products">Menu</Link><ChevronRight className="h-3 w-3" /><span className="truncate text-primary">{product.title}</span></nav>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[460px_1fr] lg:gap-10">
         <ProductGallery images={product.images} title={product.title} />
 
         <div className="surface-card p-6 lg:sticky lg:top-32 lg:self-start lg:p-8">
-          {categoryName && <p className="section-heading">{categoryName}</p>}
-          <h1 className="display-heading mt-3 text-3xl sm:text-4xl">{product.title}</h1>
+          {categoryName && <p className="section-label">{categoryName}</p>}
+          <h1 className="section-title mt-3 text-3xl sm:text-4xl">{product.title}</h1>
           {product.productCode && (
             <p className="mt-2 text-xs text-muted-foreground">
               Product Code: <code className="rounded bg-secondary/60 px-1.5 py-0.5 font-semibold text-foreground">{product.productCode}</code>
@@ -101,8 +101,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       {related.length > 0 && (
         <section className="mt-24 border-t border-border pt-16">
-          <p className="section-heading">You May Also Like</p>
-          <h2 className="display-heading mt-2 text-4xl">More treats you may love</h2>
+          <p className="section-label">You May Also Like</p>
+          <h2 className="section-title mt-2 text-4xl">More treats you may love</h2>
           <div className="mt-8">
             <ProductGrid products={related} />
           </div>

@@ -62,7 +62,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <div className="flex h-full flex-col bg-[#241311] text-[#fff8f0]">
       <div className="px-5 pb-6 pt-5">
         <Link href="/admin" className="group flex items-center gap-3" onClick={onNavigate}>
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c51f3a] shadow-[0_12px_30px_-12px_rgba(197,31,58,.9)] transition-transform group-hover:rotate-6">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[hsl(48,96%,46%)] shadow-[0_12px_30px_-12px_rgba(180,140,0,.6)] transition-transform group-hover:rotate-6">
             <CakeSlice className="h-5 w-5" />
           </span>
           <span>
@@ -96,17 +96,17 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               onClick={onNavigate}
               className={cn(
                 "group flex items-center gap-3 rounded-2xl px-3 py-3 transition-all duration-200",
-                active ? "bg-[#fff4e9] text-[#321714] shadow-sm" : "text-[#a09888] hover:bg-white/[0.06] hover:text-white"
+                active ? "bg-[#fff4e9] text-[#1a1600] shadow-sm" : "text-[#a09888] hover:bg-white/[0.06] hover:text-white"
               )}
             >
-              <span className={cn("flex h-9 w-9 items-center justify-center rounded-xl transition-colors", active ? "bg-[#c51f3a] text-white" : "bg-white/[0.05] group-hover:bg-white/[0.08]")}>
+              <span className={cn("flex h-9 w-9 items-center justify-center rounded-xl transition-colors", active ? "bg-[hsl(48,96%,46%)] text-white" : "bg-white/[0.05] group-hover:bg-white/[0.08]")}>
                 <item.icon className="h-[17px] w-[17px]" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-bold">{item.label}</span>
                 <span className={cn("mt-0.5 block text-[10px]", active ? "text-[#8a625c]" : "text-[#84645f]")}>{item.caption}</span>
               </span>
-              <ChevronRight className={cn("h-3.5 w-3.5 transition-transform", active ? "text-[#c51f3a]" : "opacity-0 group-hover:translate-x-0.5 group-hover:opacity-70")} />
+              <ChevronRight className={cn("h-3.5 w-3.5 transition-transform", active ? "text-[hsl(48,96%,46%)]" : "opacity-0 group-hover:translate-x-0.5 group-hover:opacity-70")} />
             </Link>
           );
         })}
@@ -119,7 +119,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </Link>
         <div className="my-1 h-px bg-white/[0.07]" />
         <div className="flex items-center gap-3 px-2 py-2">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c51f3a]/20 text-xs font-black text-[#ff99aa] ring-1 ring-inset ring-[#ff7188]/20">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[hsl(48,96%,46%)]/20 text-xs font-black text-[#d4a800] ring-1 ring-inset ring-[#b8930a]/20">
             {initials(profile?.name)}
           </span>
           <div className="min-w-0 flex-1">

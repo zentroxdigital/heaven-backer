@@ -84,7 +84,7 @@ export default function AdminDeliveryAreasPage() {
         <SummaryCard icon={CircleOff} label="Unavailable" value={(areas.length - activeCount).toString()} />
       </div>
 
-      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_10px_35px_rgba(64,35,29,.04)]">
+      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 bg-card shadow-[0_10px_35px_rgba(0,0,0,.04)]">
         <div className="border-b border-border/60 px-5 py-4">
           <p className="text-sm font-bold">Service coverage</p>
           <p className="mt-1 text-xs text-muted-foreground">Shop Pickup remains available with no delivery charge.</p>

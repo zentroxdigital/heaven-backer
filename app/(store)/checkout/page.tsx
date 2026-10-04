@@ -116,14 +116,14 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="luxury-container py-12 sm:py-16">
-      <p className="section-heading">Secure checkout</p><h1 className="display-heading mt-3 text-4xl sm:text-6xl">Let&apos;s deliver some joy.</h1>
+    <div className="site-container py-12 sm:py-16">
+      <p className="section-label">Secure checkout</p><h1 className="section-title mt-3 text-4xl sm:text-6xl">Let&apos;s deliver some joy.</h1>
       <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">Choose home delivery or collect from the shop, then add the details needed for your order.</p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_400px] lg:gap-12">
         <div className="space-y-8">
           <section className="surface-card p-6 sm:p-8">
-            <p className="section-heading">Step 01</p><h2 className="mt-2 font-serif text-2xl font-semibold">How would you like your order?</h2>
+            <p className="section-label">Step 01</p><h2 className="mt-2 text-2xl font-semibold">How would you like your order?</h2>
             <Controller
               control={control}
               name="fulfillmentMethod"
@@ -205,7 +205,7 @@ export default function CheckoutPage() {
           </section>
 
           <section className="surface-card p-6 sm:p-8">
-            <p className="section-heading">Step 02</p><h2 className="mt-2 font-serif text-2xl font-semibold">Payment method</h2>
+            <p className="section-label">Step 02</p><h2 className="mt-2 text-2xl font-semibold">Payment method</h2>
             <Controller
               control={control}
               name="paymentMethod"
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
         </div>
 
         <div className="surface-card h-fit p-6 lg:sticky lg:top-32">
-          <p className="section-heading">Review</p><h2 className="mt-2 font-serif text-2xl font-semibold">Order summary</h2>
+          <p className="section-label">Review</p><h2 className="mt-2 text-2xl font-semibold">Order summary</h2>
           <ul className="mt-4 space-y-3">
             {items.map((item) => (
               <li key={`${item.productId}-${item.servingSize}-${item.flavor}`} className="flex justify-between text-sm">

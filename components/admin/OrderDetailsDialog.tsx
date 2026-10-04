@@ -61,7 +61,7 @@ export function OrderDetailsDialog({ order, onOpenChange }: OrderDetailsDialogPr
       <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-[1.6rem] border-border/70 p-6 print:max-w-full sm:p-7">
         <DialogHeader>
           <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-primary">Order details</p>
-          <DialogTitle className="font-serif text-2xl">Order {order.orderId}</DialogTitle>
+          <DialogTitle className="font-sans text-2xl">Order {order.orderId}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6">

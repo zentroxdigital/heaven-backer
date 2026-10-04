@@ -215,8 +215,8 @@ export function ProductForm({ product }: ProductFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="space-y-6">
-        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(64,35,29,.04)] sm:p-6">
-          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Sparkles className="h-[18px] w-[18px]" /></span><div><h2 className="font-serif text-lg font-semibold">Basic information</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Tell customers what makes this bake special.</p></div></div>
+        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(0,0,0,.04)] sm:p-6">
+          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Sparkles className="h-[18px] w-[18px]" /></span><div><h2 className="font-sans text-lg font-semibold">Basic information</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Tell customers what makes this bake special.</p></div></div>
           <div className="mt-6 space-y-5">
             <div>
               <Label htmlFor="title">Title</Label>
@@ -241,8 +241,8 @@ export function ProductForm({ product }: ProductFormProps) {
           </div>
         </div>
 
-        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(64,35,29,.04)] sm:p-6">
-          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/40 dark:text-fuchsia-300"><Images className="h-[18px] w-[18px]" /></span><div><h2 className="font-serif text-lg font-semibold">Product gallery</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Lead with a bright, clear hero image.</p></div></div>
+        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(0,0,0,.04)] sm:p-6">
+          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/40 dark:text-fuchsia-300"><Images className="h-[18px] w-[18px]" /></span><div><h2 className="font-sans text-lg font-semibold">Product gallery</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Lead with a bright, clear hero image.</p></div></div>
           <div className="mt-6">
             <Controller
               control={control}
@@ -253,8 +253,8 @@ export function ProductForm({ product }: ProductFormProps) {
           </div>
         </div>
 
-        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(64,35,29,.04)] sm:p-6">
-          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300"><ListTree className="h-[18px] w-[18px]" /></span><div><h2 className="font-serif text-lg font-semibold">Bakery options</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Available sizes and flavor choices.</p></div></div>
+        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(0,0,0,.04)] sm:p-6">
+          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300"><ListTree className="h-[18px] w-[18px]" /></span><div><h2 className="font-sans text-lg font-semibold">Bakery options</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Available sizes and flavor choices.</p></div></div>
           <div className="mt-6 space-y-6">
             <div>
               <Label>Sizes &amp; Pricing</Label>
@@ -429,8 +429,8 @@ export function ProductForm({ product }: ProductFormProps) {
       </div>
 
       <div className="space-y-6 xl:sticky xl:top-6 xl:self-start">
-        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(64,35,29,.04)] sm:p-6">
-          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300"><PackageCheck className="h-[18px] w-[18px]" /></span><div><h2 className="font-serif text-lg font-semibold">Organize & publish</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Placement and storefront visibility.</p></div></div>
+        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(0,0,0,.04)] sm:p-6">
+          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300"><PackageCheck className="h-[18px] w-[18px]" /></span><div><h2 className="font-sans text-lg font-semibold">Organize & publish</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Placement and storefront visibility.</p></div></div>
           <div className="mt-6 space-y-5">
             <div>
               <Label>Category</Label>
@@ -506,8 +506,8 @@ export function ProductForm({ product }: ProductFormProps) {
           </div>
         </div>
 
-        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(64,35,29,.04)] sm:p-6">
-          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300"><BadgeDollarSign className="h-[18px] w-[18px]" /></span><div><h2 className="font-serif text-lg font-semibold">Pricing & stock</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Set value and current availability.</p></div></div>
+        <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-[0_10px_35px_rgba(0,0,0,.04)] sm:p-6">
+          <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-300"><BadgeDollarSign className="h-[18px] w-[18px]" /></span><div><h2 className="font-sans text-lg font-semibold">Pricing & stock</h2><p className="mt-0.5 text-[11px] text-muted-foreground">Set value and current availability.</p></div></div>
           <div className="mt-6 space-y-5">
             {hasSizes ? (
               <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-3">
@@ -546,7 +546,7 @@ export function ProductForm({ product }: ProductFormProps) {
           </div>
         </div>
 
-        <Button type="submit" size="lg" className="h-12 w-full rounded-full shadow-[0_12px_28px_-12px_rgba(197,31,58,.7)]" disabled={isSubmitting}>
+        <Button type="submit" size="lg" className="h-12 w-full rounded-full shadow-[0_12px_28px_-12px_rgba(180,140,0,.5)]" disabled={isSubmitting}>
           {isSubmitting ? "Saving..." : isEditing ? "Update Product" : "Create Product"}
         </Button>
       </div>

@@ -12,9 +12,9 @@ export default function CartPage() {
   const { items, updateQuantity, removeItem, subtotal } = useCartStore();
   if (items.length === 0) {
     return (
-      <div className="luxury-container py-20 sm:py-28"><div className="surface-card mx-auto flex max-w-2xl flex-col items-center justify-center px-6 py-20 text-center">
+      <div className="site-container py-20 sm:py-28"><div className="surface-card mx-auto flex max-w-2xl flex-col items-center justify-center px-6 py-20 text-center">
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-primary"><ShoppingBag className="h-7 w-7" strokeWidth={1.5} /></span>
-        <h1 className="display-heading mt-7 text-4xl">Your bag is waiting for something sweet.</h1>
+        <h1 className="section-title mt-7 text-4xl">Your bag is waiting for something sweet.</h1>
         <p className="mt-3 text-sm text-muted-foreground">Explore today&apos;s bakery menu and add a favorite.</p>
         <Button asChild size="lg" className="brand-button mt-8">
           <Link href="/products">Continue Shopping</Link>
@@ -24,8 +24,8 @@ export default function CartPage() {
   }
 
   return (
-    <div className="luxury-container py-12 sm:py-16">
-      <p className="section-heading">Almost yours</p><h1 className="display-heading mt-3 text-4xl sm:text-6xl">Your bakery bag.</h1>
+    <div className="site-container py-12 sm:py-16">
+      <p className="section-label">Almost yours</p><h1 className="section-title mt-3 text-4xl sm:text-6xl">Your bakery bag.</h1>
 
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_360px]">
         <div className="surface-card overflow-hidden px-5 sm:px-7">
@@ -90,7 +90,7 @@ export default function CartPage() {
         </div>
 
         <div className="surface-card h-fit p-6 lg:sticky lg:top-32">
-          <p className="section-heading">Your total</p><h2 className="mt-2 font-serif text-2xl font-semibold">Order Summary</h2>
+          <p className="section-label">Your total</p><h2 className="mt-2 text-2xl font-semibold">Order Summary</h2>
 
           <Separator className="my-6" />
 

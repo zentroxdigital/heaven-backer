@@ -29,11 +29,11 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
   const isPickup = order.fulfillmentMethod === "pickup";
 
   return (
-    <div className="luxury-container max-w-3xl py-16 sm:py-24">
+    <div className="site-container max-w-3xl py-16 sm:py-24">
       <div className="text-center">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600"><CheckCircle2 className="h-8 w-8" strokeWidth={1.5} /></span>
-        <p className="section-heading mt-6">Order received</p>
-        <h1 className="display-heading mt-3 text-4xl sm:text-5xl">Your sweet order is in.</h1>
+        <p className="section-label mt-6">Order received</p>
+        <h1 className="section-title mt-3 text-4xl sm:text-5xl">Your sweet order is in.</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Order <span className="font-medium text-foreground">{order.orderId}</span> has been placed successfully.
         </p>

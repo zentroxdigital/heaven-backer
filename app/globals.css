@@ -4,47 +4,47 @@
 
 @layer base {
   :root {
-    --background: 40 33% 98%;
-    --foreground: 40 10% 10%;
-    --card: 40 33% 99%;
-    --card-foreground: 40 10% 10%;
-    --popover: 40 33% 99%;
-    --popover-foreground: 40 10% 10%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
     --primary: 48 96% 46%;
     --primary-foreground: 0 0% 6%;
-    --secondary: 40 30% 93%;
-    --secondary-foreground: 40 10% 14%;
-    --muted: 40 20% 93%;
-    --muted-foreground: 40 8% 42%;
-    --accent: 48 50% 92%;
-    --accent-foreground: 48 80% 30%;
+    --secondary: 45 20% 95%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 45 12% 94%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 48 40% 93%;
+    --accent-foreground: 48 80% 28%;
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 40 18% 86%;
-    --input: 40 18% 86%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
     --ring: 48 96% 46%;
-    --radius: 1rem;
+    --radius: 0.625rem;
   }
 
   .dark {
-    --background: 40 8% 7%;
-    --foreground: 40 30% 96%;
-    --card: 40 8% 10%;
-    --card-foreground: 40 30% 96%;
-    --popover: 40 8% 10%;
-    --popover-foreground: 40 30% 96%;
+    --background: 0 0% 5%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
     --primary: 48 100% 50%;
     --primary-foreground: 0 0% 6%;
-    --secondary: 40 8% 15%;
-    --secondary-foreground: 40 30% 96%;
-    --muted: 40 8% 15%;
-    --muted-foreground: 40 10% 68%;
-    --accent: 48 30% 16%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 48 20% 14%;
     --accent-foreground: 48 90% 65%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 40 8% 20%;
-    --input: 40 8% 20%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
     --ring: 48 100% 50%;
   }
 
@@ -54,13 +54,8 @@
 
   body {
     --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-    --font-serif: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
-    background-image:
-      radial-gradient(circle at 10% -10%, rgba(245, 197, 24, 0.07), transparent 28rem),
-      radial-gradient(circle at 95% 18%, rgba(245, 197, 24, 0.05), transparent 24rem);
-    background-attachment: fixed;
   }
 
   ::selection { @apply bg-primary text-primary-foreground; }
@@ -69,38 +64,21 @@
 }
 
 @layer components {
-  .luxury-container { @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10; }
-  .section-heading { @apply text-[11px] font-extrabold uppercase tracking-[0.24em] text-primary; }
-  .display-heading { @apply font-serif font-semibold leading-[1.05] tracking-[-0.02em]; }
-  .glass-panel { @apply border border-white/60 bg-white/75 shadow-[0_10px_30px_-20px_rgba(20,18,10,0.2)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]; }
-  .surface-card { @apply rounded-[1.5rem] border border-border/70 bg-card shadow-[0_8px_26px_-20px_rgba(20,18,10,0.25)]; }
-  .interactive-card { @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-[0_12px_32px_-22px_rgba(245,197,24,0.25)]; }
-  .brand-button { @apply rounded-full bg-primary px-6 font-bold text-primary-foreground shadow-[0_8px_20px_-12px_rgba(245,197,24,0.5)] transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_10px_24px_-12px_rgba(245,197,24,0.6)] active:translate-y-0; }
-  .soft-grid {
-    background-image: linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
-    background-size: 42px 42px;
-    mask-image: linear-gradient(to bottom, black, transparent 88%);
-  }
-}
-
-@keyframes float-soft {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  .site-container { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section-label { @apply inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-primary; }
+  .section-title { @apply text-3xl font-extrabold tracking-tight sm:text-4xl; }
+  .surface-card { @apply rounded-xl border border-border/60 bg-card shadow-sm; }
+  .interactive-card { @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/10; }
+  .brand-button { @apply rounded-lg bg-primary px-6 py-2.5 font-bold text-primary-foreground shadow-sm transition-all hover:brightness-110 active:scale-[0.98]; }
+  .dark-section { @apply bg-[#0d0d0d] text-white; }
 }
 
 @keyframes reveal-up {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.animate-float-soft { animation: float-soft 5s ease-in-out infinite; }
-.animate-marquee { animation: marquee 24s linear infinite; }
-.animate-reveal-up { animation: reveal-up 0.7s ease-out both; }
+.animate-reveal-up { animation: reveal-up 0.5s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

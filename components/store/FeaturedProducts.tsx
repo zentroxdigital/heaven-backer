@@ -9,10 +9,10 @@ export async function FeaturedProducts() {
   if (products.length === 0) return null;
 
   return (
-    <section className="luxury-container py-16">
+    <section className="site-container py-16">
       <div className="mb-8 flex items-end justify-between">
         <div>
-          <p className="section-heading">Trending Now</p>
+          <p className="section-label">Trending Now</p>
           <h2 className="mt-2 text-2xl font-semibold">Featured Products</h2>
         </div>
         <Button asChild variant="outline">

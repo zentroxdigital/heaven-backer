@@ -36,10 +36,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="luxury-container flex min-h-[70vh] max-w-md items-center py-16 sm:py-24">
+    <div className="site-container flex min-h-[70vh] max-w-md items-center py-16 sm:py-24">
       <div className="w-full">
-        <p className="section-heading text-center">Join Heaven Bakers</p>
-        <h1 className="display-heading mt-3 text-center text-4xl sm:text-5xl">Create your account.</h1>
+        <p className="section-label text-center">Join Heaven Bakers</p>
+        <h1 className="section-title mt-3 text-center text-4xl sm:text-5xl">Create your account.</h1>
         <p className="mt-3 text-center text-sm leading-6 text-muted-foreground">Keep every order and its status in one place.</p>
 
         <form onSubmit={handleSubmit} className="surface-card mt-9 space-y-5 p-6 sm:p-8">

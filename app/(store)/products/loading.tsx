@@ -3,7 +3,7 @@ import { ProductGridSkeleton } from "@/components/store/ProductCardSkeleton";
 
 export default function ProductsLoading() {
   return (
-    <div className="luxury-container py-10">
+    <div className="site-container py-10">
       <div className="mb-8 space-y-2">
         <Skeleton className="h-3 w-16" />
         <Skeleton className="h-8 w-64" />

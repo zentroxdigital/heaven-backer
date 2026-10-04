@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ProductDetailLoading() {
   return (
-    <div className="luxury-container py-10">
+    <div className="site-container py-10">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
         <div>
           <Skeleton className="aspect-[3/4] w-full" />
