@@ -15,6 +15,9 @@ import { useAuth } from "@/providers/auth-provider";
 import { CategoryMegaMenu } from "./CategoryMegaMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
+// Toggle to true to re-enable customer account features (Sign In, Register, My Orders)
+const SHOW_USER_ACCOUNTS = false;
+
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Our Menu", href: "/products" },
@@ -93,20 +96,25 @@ export function Navbar() {
                 <DropdownMenuSeparator />
                 {profile ? (
                   <>
-                    <DropdownMenuLabel><p className="text-sm font-bold">{profile.name}</p><p className="mt-1 truncate text-xs font-normal text-muted-foreground">{profile.email}</p></DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    {isAdmin ? (
+                    {SHOW_USER_ACCOUNTS && <DropdownMenuLabel><p className="text-sm font-bold">{profile.name}</p><p className="mt-1 truncate text-xs font-normal text-muted-foreground">{profile.email}</p></DropdownMenuLabel>}
+                    {SHOW_USER_ACCOUNTS && <DropdownMenuSeparator />}
+                    {isAdmin && (
                       <DropdownMenuItem asChild className="rounded-xl"><Link href="/admin"><LayoutDashboard className="mr-2 h-4 w-4" />Admin Dashboard</Link></DropdownMenuItem>
-                    ) : (
+                    )}
+                    {SHOW_USER_ACCOUNTS && !isAdmin && (
                       <DropdownMenuItem asChild className="rounded-xl"><Link href="/account/orders"><ReceiptText className="mr-2 h-4 w-4" />My Orders</Link></DropdownMenuItem>
                     )}
                     <DropdownMenuItem onClick={() => signOut()} className="rounded-xl text-primary"><LogOut className="mr-2 h-4 w-4" />Sign Out</DropdownMenuItem>
                   </>
                 ) : (
                   <>
-                    <DropdownMenuItem asChild className="rounded-xl"><Link href="/login"><User className="mr-2 h-4 w-4" />Sign In</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild className="rounded-xl"><Link href="/register"><UserPlus className="mr-2 h-4 w-4" />Create Account</Link></DropdownMenuItem>
-                    <DropdownMenuSeparator />
+                    {SHOW_USER_ACCOUNTS && (
+                      <>
+                        <DropdownMenuItem asChild className="rounded-xl"><Link href="/login"><User className="mr-2 h-4 w-4" />Sign In</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild className="rounded-xl"><Link href="/register"><UserPlus className="mr-2 h-4 w-4" />Create Account</Link></DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                      </>
+                    )}
                     <DropdownMenuItem asChild className="rounded-xl text-xs text-muted-foreground"><Link href="/admin/login" className="flex items-center justify-between">Staff sign in <ArrowRight className="h-3.5 w-3.5" /></Link></DropdownMenuItem>
                   </>
                 )}
