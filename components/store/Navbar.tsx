@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, CakeSlice, LayoutDashboard, LogOut, Menu, PackageSearch, ReceiptText, ShoppingBag, User, UserPlus } from "lucide-react";
+import { ArrowRight, CakeSlice, LayoutDashboard, LogOut, Menu, ReceiptText, ShoppingBag, User, UserPlus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,6 @@ const NAV_LINKS = [
   { label: "Our Menu", href: "/products" },
   { label: "Our Story", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Track Order", href: "/track-order" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -92,8 +91,6 @@ export function Navbar() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="rounded-full" aria-label="Account">{profile ? <Avatar className="h-8 w-8 border border-primary/25"><AvatarImage src={profile.avatarUrl} alt={profile.name} /><AvatarFallback className="bg-accent text-[10px] font-black text-primary">{initials(profile.name)}</AvatarFallback></Avatar> : <User className="h-[18px] w-[18px]" />}</Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="mt-2 w-60 rounded-2xl p-2">
-                <DropdownMenuItem asChild className="rounded-xl"><Link href="/track-order"><PackageSearch className="mr-2 h-4 w-4" />Track Order</Link></DropdownMenuItem>
-                <DropdownMenuSeparator />
                 {profile ? (
                   <>
                     {SHOW_USER_ACCOUNTS && <DropdownMenuLabel><p className="text-sm font-bold">{profile.name}</p><p className="mt-1 truncate text-xs font-normal text-muted-foreground">{profile.email}</p></DropdownMenuLabel>}
@@ -115,7 +112,7 @@ export function Navbar() {
                         <DropdownMenuSeparator />
                       </>
                     )}
-                    <DropdownMenuItem asChild className="rounded-xl text-xs text-muted-foreground"><Link href="/admin/login" className="flex items-center justify-between">Staff sign in <ArrowRight className="h-3.5 w-3.5" /></Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild className="rounded-xl text-xs text-muted-foreground"><Link href="/admin/login" className="flex items-center justify-between">Login <ArrowRight className="h-3.5 w-3.5" /></Link></DropdownMenuItem>
                   </>
                 )}
               </DropdownMenuContent>
