@@ -109,7 +109,7 @@ export function ProductForm({ product }: ProductFormProps) {
       images: product?.images ?? [],
       videoUrl: product?.videoUrl ?? "",
       isFeatured: product?.isFeatured ?? false,
-      status: product?.status ?? "draft",
+      status: product?.status ?? "active",
     },
   });
 

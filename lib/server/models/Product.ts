@@ -96,7 +96,7 @@ const productSchema = new Schema<ProductDocument>(
     images: [String],
     videoUrl: String,
     isFeatured: { type: Boolean, default: false },
-    status: { type: String, enum: ["active", "draft", "out_of_stock"], default: "draft" },
+    status: { type: String, enum: ["active", "draft", "out_of_stock"], default: "active" },
     salesCount: { type: Number, default: 0 },
   },
   { timestamps: true }

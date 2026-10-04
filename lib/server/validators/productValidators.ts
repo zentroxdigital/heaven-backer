@@ -41,7 +41,7 @@ export const createProductSchema = z.object({
   images: z.array(z.string().url()).min(1, "At least one image is required"),
   videoUrl: z.string().url().optional(),
   isFeatured: z.boolean().optional().default(false),
-  status: statusEnum.optional().default("draft"),
+  status: statusEnum.optional().default("active"),
 });
 
 export const updateProductSchema = createProductSchema.partial();
