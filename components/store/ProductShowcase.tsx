@@ -20,6 +20,7 @@ export function ProductShowcase() {
   const { data, isLoading } = useQuery({
     queryKey: ["product-showcase", activeCategory],
     queryFn: () => fetchProducts({ category: activeCategory === "all" ? undefined : activeCategory, sort: "newest", limit: 100 }),
+    staleTime: 0,
   });
 
   const products = data?.data ?? [];
@@ -45,7 +46,7 @@ export function ProductShowcase() {
 
         {categories.length > 0 && <div className="mt-8 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
           <button onClick={() => chooseCategory("all")} className={pillClass(activeCategory === "all")}><Layers className="h-3.5 w-3.5" />All favorites</button>
-          {categories.map((category) => <button key={category._id} onClick={() => chooseCategory(category._id)} className={pillClass(activeCategory === category._id)}>{category.name}</button>)}
+          {categories.map((category) => <button key={category._id} onClick={() => chooseCategory(category.slug)} className={pillClass(activeCategory === category.slug)}>{category.name}</button>)}
         </div>}
 
         <div className="mt-8">
