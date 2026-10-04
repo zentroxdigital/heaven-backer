@@ -1,11 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import { Play } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { formatBDT } from "@/lib/utils";
 import { fetchProducts } from "@/lib/api/products";
 
-export async function VideoReels() {
-  const { data: products } = await fetchProducts({ limit: 20 });
-  const reels = products.filter((p) => p.videoUrl).slice(0, 6);
+export function VideoReels() {
+  const { data } = useQuery({
+    queryKey: ["products", "video-reels"],
+    queryFn: () => fetchProducts({ limit: 20 }),
+  });
+
+  const reels = (data?.data ?? []).filter((p) => p.videoUrl).slice(0, 6);
 
   if (reels.length === 0) return null;
 

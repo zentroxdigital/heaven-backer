@@ -28,21 +28,29 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const filters = await searchParams;
   const page = Number(filters.page) || 1;
 
-  const [{ data: products, pagination }, categories] = await Promise.all([
-    fetchProducts({
-      search: filters.search,
-      category: filters.category,
-      productType: filters.productType,
-      servingSize: filters.servingSize,
-      flavor: filters.flavor,
-      minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
-      maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
-      sort: filters.sort,
-      page,
-      limit: 24,
-    }),
-    fetchCategories(),
-  ]);
+  let products: Awaited<ReturnType<typeof fetchProducts>>["data"] = [];
+  let pagination: Awaited<ReturnType<typeof fetchProducts>>["pagination"];
+  let categories: Awaited<ReturnType<typeof fetchCategories>> = [];
+
+  try {
+    [{ data: products, pagination }, categories] = await Promise.all([
+      fetchProducts({
+        search: filters.search,
+        category: filters.category,
+        productType: filters.productType,
+        servingSize: filters.servingSize,
+        flavor: filters.flavor,
+        minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
+        maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
+        sort: filters.sort,
+        page,
+        limit: 24,
+      }),
+      fetchCategories(),
+    ]);
+  } catch {
+    // API unreachable — render page with empty data
+  }
 
   const activeFilterCount = [filters.category, filters.productType, filters.servingSize, filters.flavor, filters.minPrice, filters.maxPrice].filter(Boolean).length;
 
