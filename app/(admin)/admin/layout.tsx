@@ -21,7 +21,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (loading || !isAdmin) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f7f3ee] dark:bg-[#0f0a09]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#f7f5ee] dark:bg-[#0a0a00]">
         <span className="flex h-12 w-12 animate-pulse items-center justify-center rounded-2xl bg-primary text-primary-foreground"><CakeSlice className="h-5 w-5" /></span>
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">Opening bakery studio...</p>
       </div>
@@ -29,7 +29,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="flex min-h-screen bg-[#f7f3ee] dark:bg-[#0f0a09]">
+    <div className="flex min-h-screen bg-[#f7f5ee] dark:bg-[#0a0a00]">
       <AdminSidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminMobileHeader />

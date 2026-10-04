@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
         </Link>
 
         <div className="relative max-w-xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f2bbb4]"><Sparkles className="h-3.5 w-3.5" />Operations workspace</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#e6c84a]"><Sparkles className="h-3.5 w-3.5" />Operations workspace</span>
           <h1 className="mt-7 font-sans text-5xl font-semibold leading-[1.04] xl:text-6xl">The heart of your bakery, all in one place.</h1>
           <p className="mt-6 max-w-lg text-sm leading-7 text-[#a09888]">Manage the menu, follow every order and understand your store’s rhythm from a workspace made for Heaven Bakers.</p>
         </div>

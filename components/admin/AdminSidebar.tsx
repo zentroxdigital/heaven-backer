@@ -59,7 +59,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { profile, signOut } = useAuth();
 
   return (
-    <div className="flex h-full flex-col bg-[#241311] text-[#fff8f0]">
+    <div className="flex h-full flex-col bg-[#111108] text-[#fff8f0]">
       <div className="px-5 pb-6 pt-5">
         <Link href="/admin" className="group flex items-center gap-3" onClick={onNavigate}>
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[hsl(48,96%,46%)] shadow-[0_12px_30px_-12px_rgba(180,140,0,.6)] transition-transform group-hover:rotate-6">
@@ -82,11 +82,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </span>
           <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">Store is online</span>
         </div>
-        <p className="mt-1.5 text-xs text-[#b99590]">Operations workspace</p>
+        <p className="mt-1.5 text-xs text-[#9a9580]">Operations workspace</p>
       </div>
 
       <nav className="mt-6 flex-1 space-y-1.5 px-3">
-        <p className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[0.25em] text-[#936f6a]">Manage</p>
+        <p className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[0.25em] text-[#8a8570]">Manage</p>
         {NAV_ITEMS.map((item) => {
           const active = isActive(pathname, item.href);
           return (
@@ -104,7 +104,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-bold">{item.label}</span>
-                <span className={cn("mt-0.5 block text-[10px]", active ? "text-[#8a625c]" : "text-[#84645f]")}>{item.caption}</span>
+                <span className={cn("mt-0.5 block text-[10px]", active ? "text-[#7a7560]" : "text-[#757060]")}>{item.caption}</span>
               </span>
               <ChevronRight className={cn("h-3.5 w-3.5 transition-transform", active ? "text-[hsl(48,96%,46%)]" : "opacity-0 group-hover:translate-x-0.5 group-hover:opacity-70")} />
             </Link>
@@ -124,9 +124,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-bold text-white">{profile?.name}</p>
-            <p className="mt-0.5 truncate text-[9px] font-bold uppercase tracking-wider text-[#936f6a]">{profile?.role.replace("_", " ")}</p>
+            <p className="mt-0.5 truncate text-[9px] font-bold uppercase tracking-wider text-[#8a8570]">{profile?.role.replace("_", " ")}</p>
           </div>
-          <button onClick={() => signOut()} aria-label="Sign out" className="rounded-lg p-2 text-[#936f6a] transition-colors hover:bg-white/[0.06] hover:text-white">
+          <button onClick={() => signOut()} aria-label="Sign out" className="rounded-lg p-2 text-[#8a8570] transition-colors hover:bg-white/[0.06] hover:text-white">
             <LogOut className="h-4 w-4" />
           </button>
         </div>
