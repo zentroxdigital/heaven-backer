@@ -1,9 +1,13 @@
 import type { ApiResponse } from "@/lib/types";
 
-const API_URL =
-  typeof window === "undefined"
-    ? `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/api`
-    : "/api";
+function getApiUrl() {
+  if (typeof window !== "undefined") return "/api";
+  const base =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
+    "http://localhost:3000";
+  return `${base}/api`;
+}
 
 export class ApiClientError extends Error {
   public readonly status: number;
@@ -24,7 +28,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<A
   const { body, auth, headers, ...rest } = options;
   void auth;
 
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await fetch(`${getApiUrl()}${path}`, {
     cache: "no-store",
     ...rest,
     credentials: "include",
