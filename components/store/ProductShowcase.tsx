@@ -51,7 +51,7 @@ export function ProductShowcase() {
         </div>}
 
         <div className="mt-8">
-          {isLoading ? <ProductGridSkeleton count={8} /> : products.length >= 3 ? <ProductGrid products={visibleProducts} /> : <EmptyBakeryMenu />}
+          {isLoading ? <ProductGridSkeleton count={8} /> : products.length > 0 ? <ProductGrid products={visibleProducts} /> : <EmptyBakeryMenu />}
         </div>
 
         {hasMore && <div className="mt-10 text-center"><Button onClick={() => setVisibleCount((count) => count + PAGE_SIZE)} variant="outline" className="h-12 rounded-lg border-border bg-card px-7 hover:border-primary hover:bg-primary hover:text-white">Show more treats <ArrowDown className="ml-2 h-4 w-4" /></Button></div>}
