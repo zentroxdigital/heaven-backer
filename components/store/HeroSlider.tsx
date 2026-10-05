@@ -34,38 +34,8 @@ export function HeroSlider() {
 
   return (
     <section className="dark-section relative overflow-hidden">
-      {/* Full-bleed image — right half of viewport */}
-      <div className="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
-        <div className="h-full overflow-hidden" ref={emblaRef}>
-          <div className="flex h-full">
-            {HERO_IMAGES.map((img, i) => (
-              <div key={i} className="relative min-w-0 flex-[0_0_100%] h-full">
-                <Image src={img.src} alt={img.alt} fill priority={i === 0} sizes="50vw" className="object-cover" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Navigation pill */}
-        <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/60 px-4 py-2 shadow-xl backdrop-blur-md">
-          <button onClick={scrollPrev} className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-gray-400 transition-colors hover:border-primary hover:text-primary" aria-label="Previous"><ChevronLeft className="h-3.5 w-3.5" /></button>
-          <div className="flex gap-1.5">
-            {HERO_IMAGES.map((_, i) => (
-              <button key={i} onClick={() => emblaApi?.scrollTo(i)} className={cn("h-1.5 rounded-full transition-all duration-300", i === activeIndex ? "w-6 bg-primary" : "w-1.5 bg-white/25 hover:bg-white/40")} aria-label={`Slide ${i + 1}`} />
-            ))}
-          </div>
-          <button onClick={scrollNext} className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-gray-400 transition-colors hover:border-primary hover:text-primary" aria-label="Next"><ChevronRight className="h-3.5 w-3.5" /></button>
-        </div>
-
-        {/* Rating badge */}
-        <div className="absolute left-6 top-8 rounded-xl border border-primary/20 bg-black/60 px-4 py-3 shadow-lg backdrop-blur-sm">
-          <p className="text-xl font-extrabold text-primary">4.9★</p>
-          <p className="text-[10px] text-gray-400">Customer Rating</p>
-        </div>
-      </div>
-
-      {/* Text content — left half */}
-      <div className="site-container relative z-10 min-h-[540px] py-16 lg:py-24">
+      {/* Text content */}
+      <div className="site-container relative z-10 py-16 lg:min-h-[540px] lg:py-24">
         <div className="flex min-h-[inherit] items-center">
           <div className="max-w-xl lg:w-1/2 lg:pr-12">
             <span className="section-label"><ShoppingBag className="h-3.5 w-3.5" /> Freshly Baked Daily</span>
@@ -92,6 +62,35 @@ export function HeroSlider() {
         </div>
       </div>
 
+      {/* Image slider — mobile: normal flow below text, desktop: absolute right half */}
+      <div className="relative aspect-[16/9] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 lg:aspect-auto">
+        <div className="h-full overflow-hidden" ref={emblaRef}>
+          <div className="flex h-full">
+            {HERO_IMAGES.map((img, i) => (
+              <div key={i} className="relative min-w-0 flex-[0_0_100%] h-full">
+                <Image src={img.src} alt={img.alt} fill priority={i === 0} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Navigation pill */}
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/60 px-4 py-2 shadow-xl backdrop-blur-md lg:bottom-8">
+          <button onClick={scrollPrev} className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-gray-400 transition-colors hover:border-primary hover:text-primary" aria-label="Previous"><ChevronLeft className="h-3.5 w-3.5" /></button>
+          <div className="flex gap-1.5">
+            {HERO_IMAGES.map((_, i) => (
+              <button key={i} onClick={() => emblaApi?.scrollTo(i)} className={cn("h-1.5 rounded-full transition-all duration-300", i === activeIndex ? "w-6 bg-primary" : "w-1.5 bg-white/25 hover:bg-white/40")} aria-label={`Slide ${i + 1}`} />
+            ))}
+          </div>
+          <button onClick={scrollNext} className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-gray-400 transition-colors hover:border-primary hover:text-primary" aria-label="Next"><ChevronRight className="h-3.5 w-3.5" /></button>
+        </div>
+
+        {/* Rating badge */}
+        <div className="absolute left-4 top-4 rounded-xl border border-primary/20 bg-black/60 px-4 py-3 shadow-lg backdrop-blur-sm lg:left-6 lg:top-8">
+          <p className="text-xl font-extrabold text-primary">4.9★</p>
+          <p className="text-[10px] text-gray-400">Customer Rating</p>
+        </div>
+      </div>
     </section>
   );
 }
