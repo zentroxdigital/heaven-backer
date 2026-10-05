@@ -35,7 +35,7 @@ export function ProductShowcase() {
       <div className="site-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="section-label flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />Fresh from Heaven Bakers</p>
+            <p className="section-label flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />Our Menu</p>
             <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-[2.75rem]">The treats everyone is talking about.</h2>
           </div>
           {categories.length > 0 && (
