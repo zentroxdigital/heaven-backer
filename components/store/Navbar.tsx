@@ -8,12 +8,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCartStore } from "@/lib/store/cart-store";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
-import { CategoryMegaMenu } from "./CategoryMegaMenu";
 
 const SHOW_USER_ACCOUNTS = false;
 
@@ -67,14 +65,6 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <NavigationMenu>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger className="h-auto rounded-lg bg-transparent px-3.5 py-2 text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground data-[state=open]:bg-secondary">Categories</NavigationMenuTrigger>
-                  <NavigationMenuContent><CategoryMegaMenu /></NavigationMenuContent>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
           </nav>
         </div>
 
