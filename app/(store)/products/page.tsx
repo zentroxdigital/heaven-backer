@@ -7,6 +7,7 @@ import { ProductSortBar } from "@/components/store/ProductSortBar";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Pagination } from "@/components/store/Pagination";
 import type { Product, ProductType, ServingSize, Category } from "@/lib/types";
+import Image from "next/image";
 import { ChevronDown, SlidersHorizontal, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = { title: "Order Bakery Items" };
@@ -86,12 +87,13 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
   return (
     <div className="pb-20">
-      <section className="relative overflow-hidden border-b border-border/60 bg-[#f3e7dd]/60 py-14 sm:py-20 dark:bg-white/[0.025]">
-        <div className="pointer-events-none absolute inset-0 opacity-30" />
+      <section className="relative overflow-hidden border-b border-border/60 py-14 sm:py-20">
+        <Image src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1920&auto=format&fit=crop" alt="" fill className="object-cover" priority />
+        <div className="absolute inset-0 bg-black/60" />
         <div className="site-container relative">
-          <p className="section-label flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />The Heaven Bakers menu</p>
-          <h1 className="section-title mt-4 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">{filters.search ? `Sweet results for "${filters.search}"` : "Choose something delicious."}</h1>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">Cakes, pastries, desserts and savory favorites—made fresh and ready for your next lovely moment.</p>
+          <p className="section-label flex items-center gap-2 text-white/70"><Sparkles className="h-3.5 w-3.5" />The Heaven Bakers menu</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">{filters.search ? `Sweet results for "${filters.search}"` : "Choose something delicious."}</h1>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-white/70 sm:text-base">Cakes, pastries, desserts and savory favorites—made fresh and ready for your next lovely moment.</p>
         </div>
       </section>
 
