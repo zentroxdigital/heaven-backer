@@ -1,34 +1,120 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Heart, Leaf } from "lucide-react";
+import { ArrowUpRight, Cake, Clock, Heart, MapPin } from "lucide-react";
+
+const HIGHLIGHTS = [
+  { icon: Clock, title: "Baked Fresh", desc: "Every single day" },
+  { icon: Heart, title: "Made with Love", desc: "From our family" },
+  { icon: Cake, title: "Custom Orders", desc: "For your moment" },
+  { icon: MapPin, title: "Proudly Local", desc: "Serving Feni" },
+];
 
 export function BakeryStory() {
   return (
-    <>
-      <section className="py-16 sm:py-20">
-        <div className="site-container grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-          <div className="relative min-h-[360px] sm:min-h-[440px]">
-            <div className="absolute inset-x-8 inset-y-0 overflow-hidden rounded-xl sm:right-0">
-              <Image src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?q=90&w=1400&auto=format&fit=crop" alt="A handcrafted Heaven Bakers cake" fill sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" />
-            </div>
-            <div className="rounded-xl border border-border bg-card shadow-sm absolute bottom-5 left-0 max-w-[230px] p-4 sm:bottom-7 sm:max-w-xs sm:p-5">
-              <Heart className="h-4 w-4 fill-primary text-primary" />
-              <p className="mt-2.5 text-base font-semibold leading-snug text-foreground">"The best recipes begin with a reason to bring people together."</p>
-              <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary">The Heaven Bakers belief</p>
-            </div>
+    <section className="relative overflow-hidden bg-[#faf5ef] py-20 sm:py-28 dark:bg-white/[0.03]">
+      <div className="site-container">
+        {/* Top: centered heading */}
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+            Our Story
+          </span>
+          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            Where every bite tells a <span className="text-primary">story</span>
+          </h2>
+        </div>
+
+        {/* Middle: 3-column — image | text | image */}
+        <div className="mt-14 grid items-center gap-8 lg:grid-cols-[1fr_1.2fr_1fr] lg:gap-10">
+          {/* Left image */}
+          <div className="relative hidden aspect-[3/4] overflow-hidden rounded-3xl lg:block">
+            <Image
+              src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=85&w=800&auto=format&fit=crop"
+              alt="Baker preparing fresh bread"
+              fill
+              sizes="(min-width: 1024px) 30vw, 0px"
+              className="object-cover"
+            />
           </div>
 
-          <div>
-            <p className="section-label flex items-center gap-2"><Leaf className="h-3.5 w-3.5" />Our bakery story</p>
-            <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-[2.75rem]">Baking warmth into the everyday.</h2>
-            <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">Heaven Bakers is built around the simple joy of sharing something freshly made. From quiet afternoon treats to once-in-a-lifetime celebrations, we bring care, flavor and a little beauty to every order.</p>
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              {[{ value: "Fresh", label: "Prepared with care" }, { value: "Custom", label: "Made for your moment" }, { value: "Local", label: "Proudly serving Feni" }, { value: "Joyful", label: "Beautifully presented" }].map((stat) => <div key={stat.value} className="rounded-xl border border-border/70 bg-card p-4"><p className="text-xl font-semibold text-primary">{stat.value}</p><p className="mt-1 text-xs text-muted-foreground">{stat.label}</p></div>)}
+          {/* Center text */}
+          <div className="text-center">
+            <p className="text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9">
+              Heaven Bakers started with a simple belief — the best things in life are
+              baked from scratch. Every morning we fire up our ovens, mix honest ingredients
+              and create treats that bring families together.
+            </p>
+            <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg sm:leading-9">
+              From birthday cakes to fresh pastries, each order carries the warmth of our kitchen
+              straight to your table.
+            </p>
+
+            {/* Quote */}
+            <div className="mx-auto mt-8 max-w-md rounded-2xl border border-primary/20 bg-white p-6 shadow-sm dark:bg-card">
+              <Heart className="mx-auto h-5 w-5 fill-primary text-primary" />
+              <p className="mt-3 text-sm font-semibold italic leading-relaxed text-foreground">
+                "The best recipes begin with a reason to bring people together."
+              </p>
+              <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                The Heaven Bakers Belief
+              </p>
             </div>
-            <Link href="/about" className="mt-7 inline-flex items-center gap-2 rounded-lg border border-foreground/15 px-6 py-3 text-sm font-bold transition-all hover:border-primary hover:bg-primary hover:text-white">Read our story <ArrowUpRight className="h-4 w-4" /></Link>
+
+            <Link
+              href="/about"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30 hover:brightness-110"
+            >
+              Read Our Full Story
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Right image */}
+          <div className="relative hidden aspect-[3/4] overflow-hidden rounded-3xl lg:block">
+            <Image
+              src="https://images.unsplash.com/photo-1486427944544-d2c246c4d82d?q=85&w=800&auto=format&fit=crop"
+              alt="Freshly decorated cakes"
+              fill
+              sizes="(min-width: 1024px) 30vw, 0px"
+              className="object-cover"
+            />
           </div>
         </div>
-      </section>
-    </>
+
+        {/* Mobile images — horizontal scroll */}
+        <div className="mt-10 flex gap-4 overflow-x-auto pb-2 lg:hidden">
+          <div className="relative aspect-[4/3] w-[70%] shrink-0 overflow-hidden rounded-2xl">
+            <Image
+              src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=85&w=800&auto=format&fit=crop"
+              alt="Baker preparing fresh bread"
+              fill
+              sizes="70vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative aspect-[4/3] w-[70%] shrink-0 overflow-hidden rounded-2xl">
+            <Image
+              src="https://images.unsplash.com/photo-1486427944544-d2c246c4d82d?q=85&w=800&auto=format&fit=crop"
+              alt="Freshly decorated cakes"
+              fill
+              sizes="70vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Bottom highlights */}
+        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+          {HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                <Icon className="h-5 w-5 text-primary" />
+              </div>
+              <p className="mt-3 text-sm font-bold text-foreground">{title}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
