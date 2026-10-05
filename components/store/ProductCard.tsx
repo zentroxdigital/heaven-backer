@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         {(product.servingSizes.length > 0 || product.flavors.length > 0) && <p className="mt-1 truncate text-[10px] text-muted-foreground">{[product.servingSizes.slice(0, 2).join(", "), product.flavors.slice(0, 2).join(", ")].filter(Boolean).join(" • ")}</p>}
 
-        <div className="mt-auto flex gap-1.5">
+        <div className="mt-auto pt-2.5 flex gap-1.5">
           {matrixActive ? (
             <Button asChild disabled={soldOut} className="h-9 flex-1 rounded-lg border-primary border-2 bg-white text-foreground text-xs font-extrabold hover:bg-primary hover:text-white">
               <Link href={`/product/${product.slug}`}>{soldOut ? "Unavailable" : "Buy Now"}</Link>
