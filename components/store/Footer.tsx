@@ -233,7 +233,8 @@ export function Footer() {
           <p>
             &copy; {year}{" "}
             <span className="font-semibold text-white/50">Heaven Bakers</span>.
-            All rights reserved.
+            All rights reserved. Developed by{" "}
+            <a href="https://zentroxdigital.agency" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/50 transition-colors hover:text-primary">Zentrox Digital</a>
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
