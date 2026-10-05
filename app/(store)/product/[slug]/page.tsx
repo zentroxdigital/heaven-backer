@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Clock3, ShieldCheck, Truck } from "lucide-react";
-import { fetchProductBySlug, fetchRelatedProducts } from "@/lib/api/products";
-import { ApiClientError } from "@/lib/api/client";
+import { connectDB } from "@/lib/server/config/db";
+import { getProductModel, toProduct, type IProduct } from "@/lib/server/models/Product";
 import { ProductGallery } from "@/components/store/ProductGallery";
 import { AddToCartPanel } from "@/components/store/AddToCartPanel";
 import { ProductGrid } from "@/components/store/ProductGrid";
+import type { Product } from "@/lib/types";
 import {
   Accordion,
   AccordionContent,
@@ -18,13 +19,37 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function getProduct(slug: string) {
+function toPlain(doc: IProduct): Product {
+  return JSON.parse(JSON.stringify(doc)) as Product;
+}
+
+async function getProduct(slug: string): Promise<Product | null> {
   try {
-    return await fetchProductBySlug(slug);
+    await connectDB();
+    const Product = getProductModel();
+    const doc = await Product.findOne({ slug }).populate("category", "name slug");
+    if (!doc) return null;
+    return toPlain(toProduct(doc));
   } catch (err) {
-    if (err instanceof ApiClientError && err.status === 404) return null;
     console.error("[ProductDetail] getProduct error:", slug, err);
     return null;
+  }
+}
+
+async function getRelatedProducts(slug: string): Promise<Product[]> {
+  try {
+    await connectDB();
+    const Product = getProductModel();
+    const current = await Product.findOne({ slug });
+    if (!current) return [];
+    const docs = await Product.find({
+      category: current.category,
+      _id: { $ne: current._id },
+      status: "active",
+    }).limit(4).populate("category", "name slug");
+    return docs.map((d) => toPlain(toProduct(d)));
+  } catch {
+    return [];
   }
 }
 
@@ -43,7 +68,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const product = await getProduct(slug);
   if (!product) notFound();
 
-  const related = await fetchRelatedProducts(slug).catch(() => []);
+  const related = await getRelatedProducts(slug);
 
   const categoryName = typeof product.category === "object" ? product.category.name : undefined;
 
