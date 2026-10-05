@@ -53,7 +53,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-kanit), ui-sans-serif, system-ui, sans-serif;
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
   }
