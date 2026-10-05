@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
-import { fetchProducts } from "@/lib/api/products";
-import { fetchCategories } from "@/lib/api/categories";
+import { connectDB } from "@/lib/server/config/db";
+import { getProductModel, toProduct } from "@/lib/server/models/Product";
+import { listCategories, findCategoryBySlug } from "@/lib/server/models/Category";
 import { ProductFilters } from "@/components/store/ProductFilters";
 import { ProductSortBar } from "@/components/store/ProductSortBar";
 import { ProductGrid } from "@/components/store/ProductGrid";
 import { Pagination } from "@/components/store/Pagination";
-import type { ProductType, ServingSize } from "@/lib/types";
+import type { Product, ProductType, ServingSize, Category } from "@/lib/types";
 import { ChevronDown, SlidersHorizontal, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = { title: "Order Bakery Items" };
+
+type SortSpec = Record<string, 1 | -1>;
+const SORT_MAP: Record<string, SortSpec> = {
+  price_asc: { price: 1, createdAt: -1 },
+  price_desc: { price: -1, createdAt: -1 },
+  newest: { createdAt: -1 },
+  best_seller: { salesCount: -1, createdAt: -1 },
+};
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -27,29 +36,50 @@ interface ProductsPageProps {
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   const filters = await searchParams;
   const page = Number(filters.page) || 1;
+  const limit = 24;
 
-  let products: Awaited<ReturnType<typeof fetchProducts>>["data"] = [];
-  let pagination: Awaited<ReturnType<typeof fetchProducts>>["pagination"];
-  let categories: Awaited<ReturnType<typeof fetchCategories>> = [];
+  let products: Product[] = [];
+  let total = 0;
+  let totalPages = 1;
+  let categories: Category[] = [];
 
   try {
-    [{ data: products, pagination }, categories] = await Promise.all([
-      fetchProducts({
-        search: filters.search,
-        category: filters.category,
-        productType: filters.productType,
-        servingSize: filters.servingSize,
-        flavor: filters.flavor,
-        minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
-        maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
-        sort: filters.sort,
-        page,
-        limit: 24,
-      }),
-      fetchCategories(),
+    await connectDB();
+    const Product = getProductModel();
+
+    const filter: Record<string, unknown> = { status: "active" };
+
+    if (filters.search) filter.title = { $regex: filters.search, $options: "i" };
+    if (filters.category) {
+      const cat = await findCategoryBySlug(filters.category);
+      if (cat) filter.category = cat._id;
+      else { filter.category = null; }
+    }
+    if (filters.productType) filter.productType = filters.productType;
+    if (filters.servingSize) filter.servingSizes = filters.servingSize;
+    if (filters.flavor) filter.flavors = filters.flavor;
+    if (filters.minPrice || filters.maxPrice) {
+      const p: Record<string, number> = {};
+      if (filters.minPrice) p.$gte = Number(filters.minPrice);
+      if (filters.maxPrice) p.$lte = Number(filters.maxPrice);
+      filter.price = p;
+    }
+
+    const offset = (page - 1) * limit;
+    const sort = SORT_MAP[filters.sort ?? "newest"] ?? SORT_MAP.newest;
+
+    const [docs, count, cats] = await Promise.all([
+      Product.find(filter).populate("category", "name slug").sort(sort).skip(offset).limit(limit),
+      Product.countDocuments(filter),
+      listCategories(),
     ]);
-  } catch {
-    // API unreachable — render page with empty data
+
+    products = JSON.parse(JSON.stringify(docs.map((d) => toProduct(d))));
+    categories = JSON.parse(JSON.stringify(cats));
+    total = count;
+    totalPages = Math.ceil(count / limit);
+  } catch (err) {
+    console.error("[ProductsPage] DB error:", err);
   }
 
   const activeFilterCount = [filters.category, filters.productType, filters.servingSize, filters.flavor, filters.minPrice, filters.maxPrice].filter(Boolean).length;
@@ -60,7 +90,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <div className="pointer-events-none absolute inset-0 opacity-30" />
         <div className="site-container relative">
           <p className="section-label flex items-center gap-2"><Sparkles className="h-3.5 w-3.5" />The Heaven Bakers menu</p>
-          <h1 className="section-title mt-4 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">{filters.search ? `Sweet results for “${filters.search}”` : "Choose something delicious."}</h1>
+          <h1 className="section-title mt-4 max-w-4xl text-4xl sm:text-6xl lg:text-7xl">{filters.search ? `Sweet results for "${filters.search}"` : "Choose something delicious."}</h1>
           <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">Cakes, pastries, desserts and savory favorites—made fresh and ready for your next lovely moment.</p>
         </div>
       </section>
@@ -74,11 +104,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr] lg:gap-10">
           <div className="hidden lg:block"><div className="sticky top-32"><ProductFilters categories={categories} /></div></div>
           <div className="min-w-0">
-          <ProductSortBar total={pagination?.total ?? products.length} />
+          <ProductSortBar total={total} />
           <div className="pt-7 sm:pt-9">
             <ProductGrid products={products} />
           </div>
-          <Pagination page={pagination?.page ?? 1} totalPages={pagination?.totalPages ?? 1} />
+          <Pagination page={page} totalPages={totalPages} />
           </div>
         </div>
       </div>
