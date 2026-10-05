@@ -35,8 +35,8 @@ export function ProductShowcase() {
       <div className="site-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <span className="section-label"><Sparkles className="h-3.5 w-3.5" />Our Menu</span>
-            <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-[2.75rem]">The treats everyone is talking about.</h2>
+            <span className="section-label"><Sparkles className="h-3.5 w-3.5" />Testy and Flavour</span>
+            <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-[2.75rem]">Our Products</h2>
           </div>
           {categories.length > 0 && (
             <div className="relative">

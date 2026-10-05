@@ -38,7 +38,6 @@ export function CategoryGrid() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="section-label">Find your favorite</span>
-            <h2 className="mt-2.5 max-w-2xl text-3xl font-extrabold tracking-tight text-primary sm:text-4xl lg:text-[2.75rem]">Something lovely for every craving.</h2>
           </div>
           <Link href="/products" className="group inline-flex items-center gap-2 text-sm font-bold text-primary">View the full bakery menu <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
         </div>
