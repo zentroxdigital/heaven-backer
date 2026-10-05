@@ -7,13 +7,13 @@ const CATEGORIES: { label: string; caption: string; productType: ProductType; im
   { label: "Celebration Cakes", caption: "For every reason to celebrate", productType: "cake", image: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?q=85&w=1200&auto=format&fit=crop" },
   { label: "Fresh Pastries", caption: "Golden and baked daily", productType: "pastry", image: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=85&w=900&auto=format&fit=crop" },
   { label: "Sweet Desserts", caption: "Little bites of happiness", productType: "dessert", image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=85&w=900&auto=format&fit=crop" },
-  { label: "Savory Bakes", caption: "Comfort in every bite", productType: "savory", image: "https://images.unsplash.com/photo-1549931319-a545753467c8?q=85&w=900&auto=format&fit=crop" },
+  { label: "Savory Bakes", caption: "Comfort in every bite", productType: "savory", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=85&w=900&auto=format&fit=crop" },
   { label: "Cupcakes", caption: "Tiny treats, big smiles", productType: "cake", image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=85&w=900&auto=format&fit=crop" },
 ];
 
 function ParallelogramCard({ category, large }: { category: typeof CATEGORIES[number]; large?: boolean }) {
   return (
-    <Link href={`/products?productType=${category.productType}`} className="group relative block h-full w-full overflow-hidden" style={{ clipPath: "polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%)" }}>
+    <Link href={`/products?productType=${category.productType}`} className="group relative block h-full w-full overflow-hidden bg-neutral-800" style={{ clipPath: "polygon(12% 0%, 100% 0%, 88% 100%, 0% 100%)" }}>
       <Image src={category.image} alt={category.label} fill sizes={large ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-8 pb-5 sm:pb-6">
