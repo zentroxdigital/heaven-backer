@@ -58,17 +58,16 @@ export function Navbar() {
           </div>
 
           <Brand />
+        </div>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
+        <div className="flex items-center gap-1">
+          <nav className="hidden items-center gap-0.5 lg:flex mr-2">
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className={cn("rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-secondary", isActive(pathname, link.href) ? "bg-secondary text-primary" : "text-muted-foreground")}>
                 {link.label}
               </Link>
             ))}
           </nav>
-        </div>
-
-        <div className="flex items-center gap-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="rounded-lg" aria-label="Account">{profile ? <Avatar className="h-7 w-7 border border-primary/25"><AvatarImage src={profile.avatarUrl} alt={profile.name} /><AvatarFallback className="bg-accent text-[10px] font-bold text-primary">{initials(profile.name)}</AvatarFallback></Avatar> : <User className="h-[18px] w-[18px]" />}</Button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="mt-1 w-56 rounded-xl p-1.5">
