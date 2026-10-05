@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { label: "Orders", href: "/admin/orders", icon: ShoppingCart, caption: "Track fulfilment" },
   { label: "Categories", href: "/admin/categories", icon: FolderTree, caption: "Organize the menu" },
   { label: "Delivery Areas", href: "/admin/delivery-areas", icon: MapPinned, caption: "Coverage & charges" },
-  { label: "Customers", href: "/admin/users", icon: Users, caption: "People & access" },
+  // { label: "Customers", href: "/admin/users", icon: Users, caption: "People & access" },
 ] as const;
 
 const PAGE_TITLES: Record<string, string> = {
