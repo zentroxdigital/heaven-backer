@@ -33,8 +33,8 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="surface-card interactive-card group flex min-w-0 flex-col overflow-hidden rounded-[10px]">
-      <div className="relative aspect-[1/1] overflow-hidden bg-secondary">
+    <article className="surface-card interactive-card group flex min-w-0 flex-col overflow-hidden rounded-[10px] p-2.5">
+      <div className="relative aspect-[1/1] overflow-hidden rounded-[10px] bg-secondary">
         <Link href={`/product/${product.slug}`} className="absolute inset-0">
           <Image src={product.images[0]} alt={product.title} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className={cn("object-cover transition-all duration-500 group-hover:scale-[1.04]", secondImage && "group-hover:opacity-0", soldOut && "grayscale")} />
           {secondImage && <Image src={secondImage} alt={`${product.title} second view`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className="object-cover opacity-0 transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-100" />}
@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: Product }) {
 
       <div className="flex flex-1 flex-col ">
         <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0"><Link href={`/product/${product.slug}`}><h3 className="truncate text-base font-semibold leading-tight transition-colors group-hover:text-primary">{product.title}</h3></Link></div>
+          <div className="min-w-0"><p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-primary">{product.productType}</p><Link href={`/product/${product.slug}`}><h3 className="mt-0.5 truncate text-base font-semibold leading-tight transition-colors group-hover:text-primary">{product.title}</h3></Link></div>
           <div className="shrink-0 text-right">
             {discounted ? (
               <><p className="text-sm font-bold text-primary">{formatBDT(product.discountPrice! + (product.designCharge ?? 0))}</p><p className="text-[10px] text-muted-foreground line-through">{formatBDT(product.price + (product.designCharge ?? 0))}</p></>
