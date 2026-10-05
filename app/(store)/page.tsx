@@ -12,8 +12,8 @@ export default function HomePage() {
       <ProductShowcase />
       <CategoryGrid />
       <BakeryStory />
-      <TrustBadges />
-      <VideoReels />
+      {/* <TrustBadges />
+      <VideoReels /> */}
     </>
   );
 }
