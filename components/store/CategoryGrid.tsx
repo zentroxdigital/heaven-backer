@@ -13,8 +13,8 @@ const CATEGORIES: { label: string; caption: string; productType: ProductType; im
 
 export function CategoryGrid() {
   return (
-    <section className="dark-section py-14 sm:py-20">
-      <div className="site-container">
+    <section className="py-14 sm:py-20">
+      <div className="site-container rounded-2xl bg-[#0d0d0d] px-6 py-10 text-white sm:px-10 sm:py-14">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div><p className="section-label">Find your favorite</p><h2 className="mt-2.5 max-w-2xl text-3xl font-extrabold tracking-tight text-primary sm:text-4xl lg:text-[2.75rem]">Something lovely for every craving.</h2></div>
           <Link href="/products" className="group inline-flex items-center gap-2 text-sm font-bold text-primary">View the full bakery menu <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
