@@ -47,14 +47,14 @@ export function ProductCard({ product }: { product: Product }) {
         {soldOut && <div className="absolute inset-0 flex items-center justify-center bg-[#111111]/55 backdrop-blur-[2px]"><span className="rounded-lg border border-white/25 bg-black/20 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white">Currently unavailable</span></div>}
       </div>
 
-      <div className="flex flex-1 flex-col ">
-        <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-1 flex-col py-2.5">
+        <div className="flex items-center justify-between gap-2">
           <div className="min-w-0"><p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-primary">{product.productType}</p><Link href={`/product/${product.slug}`}><h3 className="mt-0.5 truncate text-base font-semibold leading-tight transition-colors group-hover:text-primary">{product.title}</h3></Link></div>
           <div className="shrink-0 text-right">
             {discounted ? (
-              <><p className="text-sm font-bold text-primary">{formatBDT(product.discountPrice! + (product.designCharge ?? 0))}</p><p className="text-[10px] text-muted-foreground line-through">{formatBDT(product.price + (product.designCharge ?? 0))}</p></>
+              <><p className="text-2xl font-bold text-primary">{formatBDT(product.discountPrice! + (product.designCharge ?? 0))}</p><p className="text-[10px] text-muted-foreground line-through">{formatBDT(product.price + (product.designCharge ?? 0))}</p></>
             ) : (
-              <p className="text-sm font-bold">{hasSizes && product.sizes.length > 1 ? `From ${formatBDT(product.price + (product.designCharge ?? 0))}` : formatBDT(product.price + (product.designCharge ?? 0))}</p>
+              <p className="text-2xl font-bold">{hasSizes && product.sizes.length > 1 ? `From ${formatBDT(product.price + (product.designCharge ?? 0))}` : formatBDT(product.price + (product.designCharge ?? 0))}</p>
             )}
           </div>
         </div>
