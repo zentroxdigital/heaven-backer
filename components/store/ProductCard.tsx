@@ -40,14 +40,14 @@ export function ProductCard({ product }: { product: Product }) {
           {secondImage && <Image src={secondImage} alt={`${product.title} second view`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" className="object-cover opacity-0 transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-100" />}
         </Link>
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {discounted && <Badge className="rounded-lg bg-primary px-2.5 py-1 text-[9px] font-black text-white">SAVE {discount}%</Badge>}
-          {!soldOut && product.stock <= 5 && <Badge className="rounded-lg border border-white/50 bg-white/85 px-2.5 py-1 text-[9px] font-black text-foreground backdrop-blur">ONLY {product.stock} LEFT</Badge>}
+          {discounted && <Badge className="rounded bg-primary px-1.5 py-0.5 text-[8px] font-bold text-white">-{discount}%</Badge>}
+          {!soldOut && product.stock <= 5 && <Badge className="rounded border border-white/50 bg-white/85 px-1.5 py-0.5 text-[8px] font-bold text-foreground backdrop-blur">{product.stock} left</Badge>}
         </div>
         <Link href={`/product/${product.slug}`} aria-label={`View ${product.title}`} className="absolute right-3 top-3 flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-white/90 text-foreground opacity-0 shadow-md backdrop-blur transition-all group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight className="h-4 w-4" /></Link>
         {soldOut && <div className="absolute inset-0 flex items-center justify-center bg-[#111111]/55 backdrop-blur-[2px]"><span className="rounded-lg border border-white/25 bg-black/20 px-4 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white">Currently unavailable</span></div>}
       </div>
 
-      <div className="flex flex-1 flex-col p-3 sm:p-3.5">
+      <div className="flex flex-1 flex-col ">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0"><p className="text-[8px] font-extrabold uppercase tracking-[0.16em] text-primary">{product.productType}</p><Link href={`/product/${product.slug}`}><h3 className="mt-0.5 truncate text-base font-semibold leading-tight transition-colors group-hover:text-primary">{product.title}</h3></Link></div>
           <div className="shrink-0 text-right">
@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
         {(product.servingSizes.length > 0 || product.flavors.length > 0) && <p className="mt-1 truncate text-[10px] text-muted-foreground">{[product.servingSizes.slice(0, 2).join(", "), product.flavors.slice(0, 2).join(", ")].filter(Boolean).join(" • ")}</p>}
 
-        <div className="mt-auto pt-2.5 flex gap-1.5">
+        <div className="mt-auto flex gap-1.5">
           {matrixActive ? (
             <Button asChild disabled={soldOut} className="h-9 flex-1 rounded-lg border-primary border-2 bg-white text-foreground text-xs font-extrabold hover:bg-primary hover:text-white">
               <Link href={`/product/${product.slug}`}>{soldOut ? "Unavailable" : "Buy Now"}</Link>
