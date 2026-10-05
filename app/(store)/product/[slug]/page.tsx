@@ -20,9 +20,13 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+function serialize<T>(data: T): T {
+  return JSON.parse(JSON.stringify(data));
+}
+
 async function getProduct(slug: string): Promise<Product | null> {
   const p = await findProductBySlug(slug);
-  return p as Product | null;
+  return p ? serialize(p as unknown as Product) : null;
 }
 
 async function getRelatedProducts(slug: string): Promise<Product[]> {
@@ -32,7 +36,7 @@ async function getRelatedProducts(slug: string): Promise<Product[]> {
     const current = await ProductModel.findOne({ slug });
     if (!current) return [];
     const docs = await ProductModel.find({ category: current.category, _id: { $ne: current._id }, status: "active" }).limit(4).populate("category", "name slug");
-    return docs.map((d) => toProduct(d)) as unknown as Product[];
+    return serialize(docs.map((d) => toProduct(d)) as unknown as Product[]);
   } catch { return []; }
 }
 
