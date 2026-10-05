@@ -62,7 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="mt-auto pt-2.5 flex gap-1.5">
           {matrixActive ? (
-            <Button asChild disabled={soldOut} className="h-9 flex-1 rounded-lg border-primary border-2 text-xs font-extrabold hover:bg-primary/90">
+            <Button asChild disabled={soldOut} className="h-9 flex-1 rounded-lg border-primary border-2 bg-white text-foreground text-xs font-extrabold hover:bg-primary hover:text-white">
               <Link href={`/product/${product.slug}`}>{soldOut ? "Unavailable" : "Buy Now"}</Link>
             </Button>
           ) : (
