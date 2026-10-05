@@ -1,5 +1,6 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 import { connectDB } from "../config/db";
+import { getCategoryModel as _ensureCategoryModel } from "./Category";
 
 export type ProductType = "cake" | "pastry" | "dessert" | "savory";
 export type ServingSize = string;
@@ -120,6 +121,7 @@ function getModel(): Model<ProductDocument> {
 }
 
 export function getProductModel(): Model<ProductDocument> {
+  _ensureCategoryModel();
   return getModel();
 }
 
