@@ -1,17 +1,43 @@
 "use client";
 
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const HERO_IMAGES = [
+  { src: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=90&w=1200&auto=format&fit=crop", alt: "Celebration cake" },
+  { src: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=90&w=1200&auto=format&fit=crop", alt: "Fresh pastries" },
+  { src: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=90&w=1200&auto=format&fit=crop", alt: "Sweet desserts" },
+  { src: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=90&w=1200&auto=format&fit=crop", alt: "Artisan bread" },
+  { src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=90&w=1200&auto=format&fit=crop", alt: "Wedding cake" },
+];
 
 export function HeroSlider() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 30 });
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => setActiveIndex(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    onSelect();
+    const interval = setInterval(() => emblaApi.scrollNext(), 4000);
+    return () => { clearInterval(interval); emblaApi.off("select", onSelect); };
+  }, [emblaApi]);
+
   return (
     <section className="dark-section relative overflow-hidden">
-      <div className="site-container relative z-10 grid min-h-[520px] items-center gap-8 py-16 lg:grid-cols-2 lg:gap-12 lg:py-20">
+      <div className="site-container relative z-10 grid min-h-[540px] items-center gap-8 py-16 lg:grid-cols-2 lg:gap-14 lg:py-20">
         <div className="max-w-xl">
           <span className="section-label"><ShoppingBag className="h-3.5 w-3.5" /> Freshly Baked Daily</span>
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
             Taste the joy of <span className="text-primary">handcrafted</span> baking.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-gray-400 sm:text-lg">
@@ -33,23 +59,31 @@ export function HeroSlider() {
         </div>
 
         <div className="relative hidden lg:block">
-          <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl border-2 border-primary/20">
-            <Image
-              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=90&w=1200&auto=format&fit=crop"
-              alt="Celebration cake by Heaven Bakers"
-              fill
-              priority
-              sizes="(min-width: 1024px) 450px, 0px"
-              className="object-cover"
-            />
-          </div>
-          <div className="absolute -bottom-3 -left-4 rounded-xl border border-primary/20 bg-[#1a1a1a] px-5 py-3.5 shadow-lg">
-            <p className="text-xs font-bold text-gray-400">Popular pick</p>
-            <p className="mt-0.5 text-sm font-extrabold text-white">Custom Celebration Cakes</p>
-          </div>
-          <div className="absolute -right-3 top-8 rounded-xl border border-primary/20 bg-[#1a1a1a] px-4 py-3 shadow-lg">
-            <p className="text-xl font-extrabold text-primary">4.9★</p>
-            <p className="text-[10px] text-gray-400">Customer Rating</p>
+          <div className="relative mx-auto max-w-md">
+            <div className="overflow-hidden rounded-2xl border-2 border-primary/20" ref={emblaRef}>
+              <div className="flex">
+                {HERO_IMAGES.map((img, i) => (
+                  <div key={i} className="relative aspect-[4/5] min-w-0 flex-[0_0_100%]">
+                    <Image src={img.src} alt={img.alt} fill priority={i === 0} sizes="(min-width: 1024px) 450px, 0px" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-[#1a1a1a]/90 px-4 py-2 shadow-xl backdrop-blur-md">
+              <button onClick={scrollPrev} className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-gray-400 transition-colors hover:border-primary hover:text-primary" aria-label="Previous"><ChevronLeft className="h-3.5 w-3.5" /></button>
+              <div className="flex gap-1.5">
+                {HERO_IMAGES.map((_, i) => (
+                  <button key={i} onClick={() => emblaApi?.scrollTo(i)} className={cn("h-1.5 rounded-full transition-all duration-300", i === activeIndex ? "w-6 bg-primary" : "w-1.5 bg-white/25 hover:bg-white/40")} aria-label={`Slide ${i + 1}`} />
+                ))}
+              </div>
+              <button onClick={scrollNext} className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-gray-400 transition-colors hover:border-primary hover:text-primary" aria-label="Next"><ChevronRight className="h-3.5 w-3.5" /></button>
+            </div>
+
+            <div className="absolute -left-4 top-8 rounded-xl border border-primary/20 bg-[#1a1a1a]/90 px-4 py-3 shadow-lg backdrop-blur-sm">
+              <p className="text-xl font-extrabold text-primary">4.9★</p>
+              <p className="text-[10px] text-gray-400">Customer Rating</p>
+            </div>
           </div>
         </div>
       </div>
