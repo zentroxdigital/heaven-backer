@@ -8,6 +8,7 @@ const CATEGORIES: { label: string; caption: string; productType: ProductType; im
   { label: "Fresh Pastries", caption: "Golden and baked daily", productType: "pastry", image: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=85&w=900&auto=format&fit=crop" },
   { label: "Sweet Desserts", caption: "Little bites of happiness", productType: "dessert", image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=85&w=900&auto=format&fit=crop" },
   { label: "Savory Bakes", caption: "Comfort in every bite", productType: "savory", image: "https://images.unsplash.com/photo-1549931319-a545753467c8?q=85&w=900&auto=format&fit=crop" },
+  { label: "Cupcakes", caption: "Tiny treats, big smiles", productType: "cake", image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=85&w=900&auto=format&fit=crop" },
 ];
 
 function ParallelogramCard({ category, large }: { category: typeof CATEGORIES[number]; large?: boolean }) {
