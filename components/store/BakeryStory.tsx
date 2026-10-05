@@ -71,7 +71,7 @@ export function BakeryStory() {
           {/* Right image */}
           <div className="relative hidden aspect-[3/4] overflow-hidden rounded-3xl lg:block">
             <Image
-              src="https://images.unsplash.com/photo-1486427944544-d2c246c4d82d?q=85&w=800&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=85&w=800&auto=format&fit=crop"
               alt="Freshly decorated cakes"
               fill
               sizes="(min-width: 1024px) 30vw, 0px"
@@ -93,7 +93,7 @@ export function BakeryStory() {
           </div>
           <div className="relative aspect-[4/3] w-[70%] shrink-0 overflow-hidden rounded-2xl">
             <Image
-              src="https://images.unsplash.com/photo-1486427944544-d2c246c4d82d?q=85&w=800&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=85&w=800&auto=format&fit=crop"
               alt="Freshly decorated cakes"
               fill
               sizes="70vw"
