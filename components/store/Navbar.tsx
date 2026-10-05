@@ -14,7 +14,6 @@ import { useCartStore } from "@/lib/store/cart-store";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { CategoryMegaMenu } from "./CategoryMegaMenu";
-import { ThemeToggle } from "./ThemeToggle";
 
 const SHOW_USER_ACCOUNTS = false;
 
@@ -80,7 +79,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="hidden sm:block"><ThemeToggle /></span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="rounded-lg" aria-label="Account">{profile ? <Avatar className="h-7 w-7 border border-primary/25"><AvatarImage src={profile.avatarUrl} alt={profile.name} /><AvatarFallback className="bg-accent text-[10px] font-bold text-primary">{initials(profile.name)}</AvatarFallback></Avatar> : <User className="h-[18px] w-[18px]" />}</Button></DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="mt-1 w-56 rounded-xl p-1.5">
