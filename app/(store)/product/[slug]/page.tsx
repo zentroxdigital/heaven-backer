@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Clock3, ShieldCheck, Truck } from "lucide-react";
-import { findProductBySlug } from "@/lib/server/models/Product";
-import { connectDB } from "@/lib/server/config/db";
-import { getProductModel, toProduct } from "@/lib/server/models/Product";
-import type { Product } from "@/lib/types";
+import { fetchProductBySlug, fetchRelatedProducts } from "@/lib/api/products";
+import { ApiClientError } from "@/lib/api/client";
 import { ProductGallery } from "@/components/store/ProductGallery";
 import { AddToCartPanel } from "@/components/store/AddToCartPanel";
 import { ProductGrid } from "@/components/store/ProductGrid";
@@ -20,24 +18,14 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-function serialize<T>(data: T): T {
-  return JSON.parse(JSON.stringify(data));
-}
-
-async function getProduct(slug: string): Promise<Product | null> {
-  const p = await findProductBySlug(slug);
-  return p ? serialize(p as unknown as Product) : null;
-}
-
-async function getRelatedProducts(slug: string): Promise<Product[]> {
+async function getProduct(slug: string) {
   try {
-    await connectDB();
-    const ProductModel = getProductModel();
-    const current = await ProductModel.findOne({ slug });
-    if (!current) return [];
-    const docs = await ProductModel.find({ category: current.category, _id: { $ne: current._id }, status: "active" }).limit(4).populate("category", "name slug");
-    return serialize(docs.map((d) => toProduct(d)) as unknown as Product[]);
-  } catch { return []; }
+    return await fetchProductBySlug(slug);
+  } catch (err) {
+    if (err instanceof ApiClientError && err.status === 404) return null;
+    console.error("[ProductDetail] getProduct error:", slug, err);
+    return null;
+  }
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
@@ -55,7 +43,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const product = await getProduct(slug);
   if (!product) notFound();
 
-  const related = await getRelatedProducts(slug);
+  const related = await fetchRelatedProducts(slug).catch(() => []);
 
   const categoryName = typeof product.category === "object" ? product.category.name : undefined;
 
