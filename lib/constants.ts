@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = "8801700000000";
-export const SHOP_PHONE_NUMBERS = ["+880 1700-000000"];
+export const WHATSAPP_NUMBER = "8801997413232";
+export const SHOP_PHONE_NUMBERS = ["+880 1997-413232"];
 export const SHOP_ADDRESS = "Feni, Bangladesh";
 export const SHOP_EMAIL = "hello@heavenbakers.com";
 
