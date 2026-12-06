@@ -532,7 +532,7 @@ export function ProductForm({ product }: ProductFormProps) {
                 </div>
               </>
             )}
-            <div>
+            <div className="hidden">
               <Label htmlFor="designCharge">Design Charge (optional)</Label>
               <Input id="designCharge" type="number" step="0.01" className="mt-2 h-11 rounded-xl" placeholder="e.g. 200" {...register("designCharge")} />
               <p className="mt-1 text-[11px] text-muted-foreground">Extra flat fee (e.g. custom decoration) added on top of the price at checkout.</p>
