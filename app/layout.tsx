@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Kanit } from "next/font/google";
+import { Dancing_Script } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { Providers } from "@/providers";
 import "./globals.css";
 
-const kanit = Kanit({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"], variable: "--font-kanit" });
+const signature = Dancing_Script({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-signature" });
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={kanit.variable}>
+      <body className={signature.variable}>
         <NextTopLoader color="#e5b800" height={3} showSpinner={false} shadow={false} />
         <Providers>{children}</Providers>
       </body>

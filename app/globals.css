@@ -53,9 +53,8 @@
   html { scroll-behavior: smooth; }
 
   body {
-    --font-sans: var(--font-kanit), ui-sans-serif, system-ui, sans-serif;
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-sans);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
   ::selection { @apply bg-primary text-primary-foreground; }
@@ -71,6 +70,60 @@
   .interactive-card { @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/10; }
   .brand-button { @apply rounded-lg bg-primary px-6 py-2.5 font-bold text-primary-foreground shadow-sm transition-all hover:brightness-110 active:scale-[0.98]; }
   .dark-section { @apply bg-[#0d0d0d] text-white; }
+
+  .aura { @apply relative isolate overflow-visible; }
+  .aura::before,
+  .aura::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(from var(--aura-angle, 0deg), transparent 0deg, transparent 260deg, var(--aura-color, currentColor) 300deg, transparent 345deg);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: aura-rotate 2.6s linear infinite;
+  }
+  .aura::after {
+    filter: blur(6px);
+    opacity: 0.9;
+  }
+}
+
+@property --aura-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes aura-rotate {
+  from { --aura-angle: 0deg; }
+  to { --aura-angle: 360deg; }
+}
+
+@keyframes hero-card-drop {
+  0%   { transform: translate(0, -700px) rotate(0deg) scale(1); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, 1); }
+  30%  { opacity: 1; }
+  48%  { transform: translate(14px, 0) rotate(0deg) scaleX(1.18) scaleY(.8); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  55%  { transform: translate(18px, -48px) rotate(9deg) scale(1); animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  63%  { transform: translate(-10px, 8px) rotate(-6deg) scaleX(1.08) scaleY(.94); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  70%  { transform: translate(8px, -16px) rotate(4deg) scale(1); animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  78%  { transform: translate(-5px, 5px) rotate(-2deg) scale(1); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  86%  { transform: translate(3px, -4px) rotate(1deg) scale(1); animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+  93%  { transform: translate(-1px, 1px) rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes hero-card-float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0, -10px); }
+}
+
+.hero-card-anim {
+  animation:
+    hero-card-drop 1.3s cubic-bezier(.22, .9, .3, 1.4) var(--drop-delay, 0s) 1 both,
+    hero-card-float 3.2s ease-in-out var(--float-delay, 1.3s) infinite;
 }
 
 @keyframes reveal-up {

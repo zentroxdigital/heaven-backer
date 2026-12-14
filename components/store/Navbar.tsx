@@ -1,26 +1,25 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { ArrowRight, LayoutDashboard, LogOut, Menu, ReceiptText, ShoppingBag, User, UserPlus } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Menu, Phone, Store } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useCartStore } from "@/lib/store/cart-store";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/providers/auth-provider";
 
-const SHOW_USER_ACCOUNTS = false;
-
-const NAV_LINKS = [
+const PAGE_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Menu", href: "/products" },
+  { label: "Branches", href: "/branches" },
+  { label: "Blog", href: "/blog" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "FAQ", href: "/faq" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
+
+const STORE_LINK = { label: "Store", href: "/products" };
+const CONTACT_LINK = { label: "Contact", href: "/contact" };
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -28,27 +27,26 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function initials(name?: string) {
-  return name?.split(" ").map((part) => part[0]).join("").toUpperCase().slice(0, 2) || "HB";
-}
-
 export function Navbar() {
   const pathname = usePathname();
-  const totalItems = useCartStore((state) => state.totalItems());
-  const openDrawer = useCartStore((state) => state.openDrawer);
-  const { profile, isAdmin, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
-      <div className="site-container flex h-16 items-center justify-between gap-4">
-        <div className="flex items-center gap-6">
-          <div className="lg:hidden">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/95 backdrop-blur-xl">
+      <div className="site-container relative flex h-16 items-center justify-between gap-4 xl:h-[72px]">
+        <div className="flex items-center gap-3">
+          <div className="xl:hidden">
             <Sheet>
               <SheetTrigger asChild><Button variant="ghost" size="icon" className="rounded-lg"><Menu className="h-5 w-5" /><span className="sr-only">Open menu</span></Button></SheetTrigger>
               <SheetContent side="left" className="flex w-[85vw] max-w-sm flex-col border-r-border bg-background p-0">
                 <SheetHeader className="border-b border-border p-5 text-left"><SheetTitle><Brand /></SheetTitle></SheetHeader>
                 <nav className="flex-1 space-y-1 p-4">
-                  {NAV_LINKS.map((link) => <SheetClose asChild key={link.href}><Link href={link.href} className={cn("flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold", isActive(pathname, link.href) ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary")}><span>{link.label}</span><ArrowRight className="h-4 w-4" /></Link></SheetClose>)}
+                  {[PAGE_LINKS[0], STORE_LINK, ...PAGE_LINKS.slice(1), CONTACT_LINK].map((link) => (
+                    <SheetClose asChild key={link.href}>
+                      <Link href={link.href} className={cn("flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold", isActive(pathname, link.href) ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary")}>
+                        <span>{link.label}</span><ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </SheetClose>
+                  ))}
                   <div className="grid grid-cols-2 gap-2 pt-4">
                     {["cake", "pastry", "dessert", "savory"].map((type) => <SheetClose asChild key={type}><Link href={`/products?productType=${type}`} className="rounded-lg border border-border bg-card px-3 py-2.5 text-center text-xs font-semibold capitalize">{type}</Link></SheetClose>)}
                   </div>
@@ -60,50 +58,42 @@ export function Navbar() {
           <Brand />
         </div>
 
-        <div className="flex items-center gap-1">
-          <nav className="hidden items-center gap-0.5 lg:flex mr-2">
-            {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className={cn("rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-secondary", isActive(pathname, link.href) ? "bg-secondary text-primary" : "text-muted-foreground")}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="rounded-lg" aria-label="Account">{profile ? <Avatar className="h-7 w-7 border border-primary/25"><AvatarImage src={profile.avatarUrl} alt={profile.name} /><AvatarFallback className="bg-accent text-[10px] font-bold text-primary">{initials(profile.name)}</AvatarFallback></Avatar> : <User className="h-[18px] w-[18px]" />}</Button></DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="mt-1 w-56 rounded-xl p-1.5">
-              {profile ? (
-                <>
-                  {SHOW_USER_ACCOUNTS && <DropdownMenuLabel><p className="text-sm font-bold">{profile.name}</p><p className="mt-1 truncate text-xs font-normal text-muted-foreground">{profile.email}</p></DropdownMenuLabel>}
-                  {SHOW_USER_ACCOUNTS && <DropdownMenuSeparator />}
-                  {isAdmin && (
-                    <DropdownMenuItem asChild className="rounded-lg"><Link href="/admin"><LayoutDashboard className="mr-2 h-4 w-4" />Admin Dashboard</Link></DropdownMenuItem>
-                  )}
-                  {SHOW_USER_ACCOUNTS && !isAdmin && (
-                    <DropdownMenuItem asChild className="rounded-lg"><Link href="/account/orders"><ReceiptText className="mr-2 h-4 w-4" />My Orders</Link></DropdownMenuItem>
-                  )}
-                  <DropdownMenuItem onClick={() => signOut()} className="rounded-lg text-primary"><LogOut className="mr-2 h-4 w-4" />Sign Out</DropdownMenuItem>
-                </>
-              ) : (
-                <>
-                  {SHOW_USER_ACCOUNTS && (
-                    <>
-                      <DropdownMenuItem asChild className="rounded-lg"><Link href="/login"><User className="mr-2 h-4 w-4" />Sign In</Link></DropdownMenuItem>
-                      <DropdownMenuItem asChild className="rounded-lg"><Link href="/register"><UserPlus className="mr-2 h-4 w-4" />Create Account</Link></DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                    </>
-                  )}
-                  <DropdownMenuItem asChild className="rounded-lg text-xs text-muted-foreground"><Link href="/admin/login" className="flex items-center justify-between">Login <ArrowRight className="h-3.5 w-3.5" /></Link></DropdownMenuItem>
-                </>
+        <Link
+          href={STORE_LINK.href}
+          className="absolute left-[16%] top-1/2 hidden h-9 -translate-y-1/2 items-center gap-1.5 rounded-full bg-primary/10 px-7 text-sm font-bold text-accent-foreground transition-colors hover:bg-primary/20 xl:inline-flex"
+        >
+          <Store className="h-4 w-4" />
+          {STORE_LINK.label}
+        </Link>
+
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 xl:flex">
+          {PAGE_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "text-sm font-bold transition-colors",
+                isActive(pathname, link.href) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button variant="ghost" size="icon" className="relative rounded-lg" onClick={openDrawer} aria-label="Open bag"><ShoppingBag className="h-[18px] w-[18px]" />{totalItems > 0 && <Badge className="absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold text-primary-foreground">{totalItems > 99 ? "99+" : totalItems}</Badge>}</Button>
-        </div>
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Link
+          href={CONTACT_LINK.href}
+          style={{ "--aura-color": "hsl(var(--primary))" } as CSSProperties}
+          className="aura flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-transparent px-5 text-sm font-bold text-primary shadow-md transition-colors hover:bg-primary hover:text-primary-foreground active:scale-[0.98]"
+        >
+          <Phone className="h-4 w-4" />
+          Contact Us
+        </Link>
       </div>
     </header>
   );
 }
 
 function Brand() {
-  return <Link href="/" className="group flex items-center gap-2.5"><Image src="/logo.jpg" alt="Heaven Bakers" width={36} height={36} className="rounded-md" /><span className="text-base font-extrabold tracking-tight">Heaven <span className="text-primary">Bakers</span></span></Link>;
+  return <Link href="/" className="group flex shrink-0 items-center"><Image src="/logo.jpg" alt="Heaven Bakers" width={40} height={40} className="rounded-md" /></Link>;
 }
