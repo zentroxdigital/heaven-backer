@@ -32,23 +32,29 @@ export function WeeklyOffer() {
         </div>
 
         {active && (
-          <div className="mt-10 flex flex-col gap-6 rounded-[1.75rem] border-2 border-primary/70 p-4 sm:flex-row sm:gap-8 sm:p-8">
-            <div className="flex shrink-0 flex-row gap-4 sm:flex-col">
-              {products.map((product, index) => (
-                <button
-                  key={product._id}
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={product.title}
-                  className={cn(
-                    "relative h-[90px] w-[90px] shrink-0 overflow-hidden rounded-full border-2 transition-all sm:h-[110px] sm:w-[110px]",
-                    index === activeIndex ? "border-primary shadow-[0_8px_20px_-6px_rgba(230,185,5,0.5)]" : "border-border/60 opacity-70 hover:opacity-100"
-                  )}
-                >
-                  <Image src={product.images[0]} alt={product.title} fill sizes="110px" className="object-cover" />
-                </button>
-              ))}
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-center sm:gap-[100px]">
+            <div className="z-10 flex shrink-0 flex-row justify-center gap-5 pb-4 sm:flex-col sm:justify-start sm:gap-6 sm:pb-0">
+              {products.map((product, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={product._id}
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={product.title}
+                    className={cn(
+                      "relative shrink-0 overflow-hidden rounded-xl border-[3px] bg-background transition-all",
+                      isActive
+                        ? "h-[90px] w-[90px] border-primary shadow-[0_10px_26px_-6px_rgba(230,185,5,0.55)] sm:h-[116px] sm:w-[116px]"
+                        : "h-[64px] w-[64px] border-border/50 opacity-60 hover:opacity-100 sm:h-[78px] sm:w-[78px]"
+                    )}
+                  >
+                    <Image src={product.images[0]} alt={product.title} fill sizes="120px" className="object-cover" />
+                  </button>
+                );
+              })}
             </div>
 
+            <div className="flex flex-1 flex-col gap-6 rounded-[1.75rem] border-2 border-primary/70 p-4 sm:flex-row sm:gap-8 sm:p-8">
             <div className="flex flex-1 flex-col justify-center py-2">
               <h3 className="text-2xl font-extrabold uppercase tracking-wide text-foreground sm:text-3xl">{active.title}</h3>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">{active.description}</p>
@@ -68,6 +74,7 @@ export function WeeklyOffer() {
               <span className="absolute right-4 top-0 rounded-b-md bg-destructive px-3 py-2 text-[11px] font-extrabold uppercase tracking-wide text-destructive-foreground shadow-md">
                 Hot
               </span>
+            </div>
             </div>
           </div>
         )}

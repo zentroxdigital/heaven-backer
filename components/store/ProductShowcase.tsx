@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MoveLeft, MoveRight, Sparkles } from "lucide-react";
+import { ChevronDown, MoveLeft, MoveRight, Sparkles } from "lucide-react";
 import { fetchCategories } from "@/lib/api/categories";
 import { fetchProducts } from "@/lib/api/products";
 import { ProductCard } from "./ProductCard";
@@ -34,8 +34,9 @@ export function ProductShowcase() {
             <h2 className="section-title mt-3 text-3xl sm:text-4xl lg:text-[2.75rem]">Our Products</h2>
           </div>
 
-          <div className="flex items-center gap-6">
-            <div className="flex flex-wrap gap-1.5">
+          <div className="flex w-full items-center gap-3 sm:w-auto sm:gap-6">
+            {/* Pill tabs on larger screens */}
+            <div className="hidden flex-wrap gap-1.5 sm:flex">
               <button
                 onClick={() => setActiveCategory("all")}
                 className={cn("rounded-full px-4 py-2 text-sm font-bold transition-colors", activeCategory === "all" ? "bg-foreground text-background" : "text-muted-foreground hover:bg-secondary")}
@@ -52,20 +53,36 @@ export function ProductShowcase() {
                 </button>
               ))}
             </div>
-            <div className="hidden shrink-0 gap-2 sm:flex">
-              <button onClick={() => scrollByCards(-1)} aria-label="Scroll left" className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:border-primary hover:text-primary"><MoveLeft className="h-4 w-4" /></button>
-              <button onClick={() => scrollByCards(1)} aria-label="Scroll right" className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background hover:border-primary hover:text-primary"><MoveRight className="h-4 w-4" /></button>
+
+            {/* Dropdown on mobile */}
+            <div className="relative flex-1 sm:hidden">
+              <select
+                value={activeCategory}
+                onChange={(e) => setActiveCategory(e.target.value)}
+                className="w-full appearance-none rounded-full border border-border bg-background px-4 py-2 pr-9 text-sm font-bold text-foreground"
+              >
+                <option value="all">All</option>
+                {categories.map((cat) => (
+                  <option key={cat._id} value={cat.slug}>{cat.name}</option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            </div>
+
+            <div className="flex shrink-0 gap-2">
+              <button onClick={() => scrollByCards(-1)} aria-label="Scroll left" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background hover:border-primary hover:text-primary sm:h-10 sm:w-10"><MoveLeft className="h-4 w-4" /></button>
+              <button onClick={() => scrollByCards(1)} aria-label="Scroll right" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background hover:border-primary hover:text-primary sm:h-10 sm:w-10"><MoveRight className="h-4 w-4" /></button>
             </div>
           </div>
         </div>
 
-        <div ref={scrollerRef} className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={scrollerRef} className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:gap-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {isLoading
             ? Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="w-[220px] shrink-0 snap-start sm:w-[260px]"><ProductCardSkeleton /></div>
+                <div key={i} className="w-[calc(50%-8px)] shrink-0 snap-start sm:w-[260px]"><ProductCardSkeleton /></div>
               ))
             : products.map((product) => (
-                <div key={product._id} className="w-[220px] shrink-0 snap-start sm:w-[260px]">
+                <div key={product._id} className="w-[calc(50%-8px)] shrink-0 snap-start sm:w-[260px]">
                   <ProductCard product={product} />
                 </div>
               ))}
