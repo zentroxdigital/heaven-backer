@@ -298,6 +298,15 @@ export async function PATCH(
     if (update.isFeatured !== undefined) {
       setFields.isFeatured = update.isFeatured;
     }
+    if (update.isWeeklyOffer !== undefined) {
+      if (update.isWeeklyOffer && !existing.isWeeklyOffer) {
+        const weeklyOfferCount = await Product.countDocuments({ isWeeklyOffer: true, _id: { $ne: id } });
+        if (weeklyOfferCount >= 3) {
+          throw ApiError.badRequest("Only 3 products can be marked for the Weekly Offer at a time");
+        }
+      }
+      setFields.isWeeklyOffer = update.isWeeklyOffer;
+    }
     if (update.status !== undefined) {
       setFields.status = update.status;
     }

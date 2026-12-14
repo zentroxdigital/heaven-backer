@@ -1,7 +1,7 @@
 import { HeroSlider } from "@/components/store/HeroSlider";
-import { CategoryGrid } from "@/components/store/CategoryGrid";
+import { FeatureLinksStrip } from "@/components/store/FeatureLinksStrip";
 import { ProductShowcase } from "@/components/store/ProductShowcase";
-import { BakeryStory } from "@/components/store/BakeryStory";
+import { WeeklyOffer } from "@/components/store/WeeklyOffer";
 import { VideoReels } from "@/components/store/VideoReels";
 import { TrustBadges } from "@/components/store/TrustBadges";
 
@@ -9,9 +9,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSlider />
+      <FeatureLinksStrip />
       <ProductShowcase />
-      <CategoryGrid />
-      <BakeryStory />
+      <WeeklyOffer />
       {/* <TrustBadges />
       <VideoReels /> */}
     </>

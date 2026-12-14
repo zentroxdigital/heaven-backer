@@ -63,6 +63,7 @@ const productSchema = z
     images: z.array(z.string()).min(1, "At least one image is required"),
     videoUrl: z.string().url().optional().or(z.literal("")),
     isFeatured: z.boolean(),
+    isWeeklyOffer: z.boolean(),
     status: z.enum(["active", "draft", "out_of_stock"]),
   })
   .superRefine((values, ctx) => {
@@ -109,6 +110,7 @@ export function ProductForm({ product }: ProductFormProps) {
       images: product?.images ?? [],
       videoUrl: product?.videoUrl ?? "",
       isFeatured: product?.isFeatured ?? false,
+      isWeeklyOffer: product?.isWeeklyOffer ?? false,
       status: product?.status ?? "active",
     },
   });
@@ -500,6 +502,16 @@ export function ProductForm({ product }: ProductFormProps) {
                 <label className="flex items-center gap-3 rounded-xl border border-border/70 bg-secondary/30 p-3 text-sm font-semibold">
                   <Checkbox checked={field.value} onCheckedChange={(v) => field.onChange(!!v)} />
                   Featured Product
+                </label>
+              )}
+            />
+            <Controller
+              control={control}
+              name="isWeeklyOffer"
+              render={({ field }) => (
+                <label className="flex items-center gap-3 rounded-xl border border-border/70 bg-secondary/30 p-3 text-sm font-semibold">
+                  <Checkbox checked={field.value} onCheckedChange={(v) => field.onChange(!!v)} />
+                  This Week Offer <span className="font-normal text-muted-foreground">(max 3 products at a time)</span>
                 </label>
               )}
             />

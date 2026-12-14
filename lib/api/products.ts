@@ -13,6 +13,7 @@ export interface ProductFilters {
   page?: number;
   limit?: number;
   isFeatured?: boolean;
+  isWeeklyOffer?: boolean;
 }
 
 function buildQuery(filters: object): string {
@@ -63,6 +64,7 @@ export interface ProductInput {
   images: string[];
   videoUrl?: string;
   isFeatured: boolean;
+  isWeeklyOffer: boolean;
   status: "active" | "draft" | "out_of_stock";
 }
 

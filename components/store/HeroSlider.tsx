@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Clock, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const FLOATING_CARDS = [
@@ -107,31 +107,6 @@ export function HeroSlider() {
               </Button>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-white/15 bg-stone-950/50 p-4 backdrop-blur-md">
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-                <div>
-                  <p className="text-sm font-bold text-white sm:text-base">100% Pure</p>
-                  <p className="text-xs text-stone-300">Fresh Ingredients</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-                <div>
-                  <p className="text-sm font-bold text-white sm:text-base">Oven Fresh</p>
-                  <p className="text-xs text-stone-300">Baked Every Day</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
-                <div>
-                  <p className="text-sm font-bold text-white sm:text-base">Feni City</p>
-                  <p className="text-xs text-stone-300">Fast Home Delivery</p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Right Floating Food Cards */}

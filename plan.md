@@ -13,15 +13,21 @@ clear exactly what goes where.
 
 | # | Section | Status |
 |---|---|---|
-| 1 | Hero slider | exists |
-| 2 | Category grid | exists |
-| 3 | Product showcase (bestsellers/featured) | exists |
-| 4 | "Our Story" band (4 highlight icons) | exists |
-| 5 | Testimonials strip — 3–4 customer quotes | **new** |
-| 6 | Gallery preview — 6–8 recent photos, "See more" → `/gallery` | **new** |
-| 7 | Find a Branch strip — nearest branches, "See all branches" → `/branches` | **new** |
-| 8 | Blog teaser — latest 2–3 posts, "Read more" → `/blog` | **new** |
+| 1 | Hero (bakery-photo background, floating product cards) | exists — redesigned |
+| 2 | Feature links strip (Products / Custom Orders / Recipes & Tips) — overlaps the hero's bottom edge | exists — new |
+| 3 | Product showcase (horizontal scroll carousel) | exists — redesigned |
+| 4 | **This Week Offer** — one featured/discounted product, big photo, price, "Order Now" | exists — new |
+| 5 | **Main Services We Provide** — icon grid (e.g. Cakes, Pastries, Custom Orders, Delivery), each with a short line + "Read More" | **new** |
+| 6 | **Chairman's Message** — a quote/testimonial band with the chairman's photo and a short message, like a letter from ownership | **new** |
+| 7 | **CTA band** — a bold call-to-action strip (e.g. "Order your celebration cake today") | **new** |
+| 8 | Testimonials strip — 3–4 customer quotes | planned |
+| 9 | Gallery preview — 6–8 recent photos, "See more" → `/gallery` | planned |
+| 10 | Find a Branch strip — nearest branches, "See all branches" → `/branches` | planned |
+| 11 | Blog teaser — latest 2–3 posts, "Read more" → `/blog` | planned |
 | — | `VideoReels` / `TrustBadges` components exist in code but are switched off | re-enable once real video/press content is ready |
+
+Sections 4–6 and 8 above are modeled on a reference bakery theme the client liked (weekly
+offer block, icon services grid, an owner/chairman testimonial band, and a bold CTA strip).
 
 ## 2. Menu / Shop (`/products`, `/product/[slug]`), Cart, Checkout, Track Order, Account, Login/Register
 

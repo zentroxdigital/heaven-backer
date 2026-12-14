@@ -43,6 +43,7 @@ export interface IProduct {
   images: string[];
   videoUrl?: string;
   isFeatured: boolean;
+  isWeeklyOffer: boolean;
   status: ProductStatus;
   salesCount: number;
   createdAt: Date;
@@ -68,6 +69,7 @@ interface ProductDocument extends Document {
   images: string[];
   videoUrl?: string;
   isFeatured: boolean;
+  isWeeklyOffer: boolean;
   status: ProductStatus;
   salesCount: number;
   createdAt: Date;
@@ -97,6 +99,7 @@ const productSchema = new Schema<ProductDocument>(
     images: [String],
     videoUrl: String,
     isFeatured: { type: Boolean, default: false },
+    isWeeklyOffer: { type: Boolean, default: false },
     status: { type: String, enum: ["active", "draft", "out_of_stock"], default: "active" },
     salesCount: { type: Number, default: 0 },
   },

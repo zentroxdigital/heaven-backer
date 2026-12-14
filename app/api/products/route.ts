@@ -169,6 +169,9 @@ export async function GET(request: NextRequest) {
     if (typeof input.isFeatured === "boolean") {
       filter.isFeatured = input.isFeatured;
     }
+    if (typeof input.isWeeklyOffer === "boolean") {
+      filter.isWeeklyOffer = input.isWeeklyOffer;
+    }
     if (input.minPrice !== undefined || input.maxPrice !== undefined) {
       const priceFilter: Record<string, number> = {};
       if (input.minPrice !== undefined) priceFilter.$gte = input.minPrice;
@@ -245,6 +248,13 @@ export async function POST(request: NextRequest) {
       throw ApiError.conflict("A product with this title already exists");
     }
 
+    if (payload.isWeeklyOffer) {
+      const weeklyOfferCount = await Product.countDocuments({ isWeeklyOffer: true });
+      if (weeklyOfferCount >= 3) {
+        throw ApiError.badRequest("Only 3 products can be marked for the Weekly Offer at a time");
+      }
+    }
+
     try {
       const doc = await Product.create({
         title,
@@ -265,6 +275,7 @@ export async function POST(request: NextRequest) {
         images: payload.images,
         videoUrl: payload.videoUrl ?? null,
         isFeatured: payload.isFeatured,
+        isWeeklyOffer: payload.isWeeklyOffer,
         status: payload.status,
       });
       await doc.populate("category", "name slug");

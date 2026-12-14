@@ -64,7 +64,11 @@
 
 @layer components {
   .site-container { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-  .section-label { @apply inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-primary; }
+  .section-label {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1.5 text-base text-primary sm:text-lg;
+    font-family: var(--font-signature);
+    font-weight: 700;
+  }
   .section-title { @apply text-3xl font-extrabold tracking-tight sm:text-4xl; }
   .surface-card { @apply rounded-xl border border-border/60 bg-card shadow-sm; }
   .interactive-card { @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-primary/10; }

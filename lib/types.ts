@@ -73,6 +73,8 @@ export interface Product {
   images: string[];
   videoUrl?: string;
   isFeatured: boolean;
+  /** Shown in the homepage "This Week Offer" section — at most 3 products at a time. */
+  isWeeklyOffer: boolean;
   status: ProductStatus;
   salesCount: number;
   createdAt: string;

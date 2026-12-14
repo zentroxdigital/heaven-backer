@@ -21,10 +21,15 @@ pages/sections. Status key:
 - ✅ Nav links added for Branches, Blog, Gallery, FAQ (pages not built yet — links are placeholders until pages ship)
 
 ## Home (`/`)
-- ✅ Hero slider
-- ✅ Category grid
-- ✅ Product showcase
-- ✅ "Our Story" band
+- ✅ Hero redesigned (bakery-photo background, floating product cards, signature badge)
+- ✅ Feature links strip (Products / Custom Orders / Recipes & Tips) added, overlapping hero
+- ✅ Category grid removed (redundant)
+- ✅ Product showcase redesigned as a horizontal scroll carousel
+- ✅ "Our Story" band removed from homepage
+- ✅ This Week Offer section added
+- ⬜ Main Services We Provide (icon grid)
+- ⬜ Chairman's Message (owner testimonial band)
+- ⬜ CTA band
 - ⬜ Testimonials strip
 - ⬜ Gallery preview
 - ⬜ Find a Branch strip
