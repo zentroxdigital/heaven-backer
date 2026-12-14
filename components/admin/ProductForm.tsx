@@ -149,6 +149,12 @@ export function ProductForm({ product }: ProductFormProps) {
   }, [hasSizes, startingPrice, setValue]);
 
   useEffect(() => {
+    if (hasSizes) {
+      setValue("discountPrice", undefined, { shouldValidate: false });
+    }
+  }, [hasSizes, setValue]);
+
+  useEffect(() => {
     if (minimumSize && !sizes.some((size) => size.label.trim().toLowerCase() === minimumSize.toLowerCase())) {
       setValue("minimumSize", "", { shouldValidate: false });
     }
