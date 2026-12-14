@@ -26,8 +26,8 @@ pages/sections. Status key:
 - ✅ Category grid removed (redundant)
 - ✅ Product showcase redesigned as a horizontal scroll carousel
 - ✅ "Our Story" band removed from homepage
-- ✅ This Week Offer section added
-- ⬜ Main Services We Provide (icon grid)
+- ✅ This Week Offer section added (real products, admin-selected via `isWeeklyOffer`)
+- ✅ Main Services We Provide (icon grid) added
 - ⬜ Chairman's Message (owner testimonial band)
 - ⬜ CTA band
 - ⬜ Testimonials strip
