@@ -108,14 +108,16 @@ const productSchema = new Schema<ProductDocument>(
 
 productSchema.set("toJSON", {
   transform: (_doc: any, ret: any) => {
-    ret._id = ret._id.toString();
-    if (ret.category && typeof ret.category === "object" && ret.category._id) {
-      ret.category._id = ret.category._id.toString();
-    } else if (ret.category) {
-      ret.category = ret.category.toString();
+    const out = { ...ret };
+    if (out._id) out._id = out._id.toString();
+    if (out.category && typeof out.category === "object" && out.category !== null) {
+      const categoryId = (out.category as { _id?: unknown })._id;
+      out.category = { ...out.category, _id: categoryId ? String(categoryId) : categoryId };
+    } else if (out.category) {
+      out.category = String(out.category);
     }
-    delete ret.__v;
-    return ret;
+    delete out.__v;
+    return out;
   },
 });
 
