@@ -28,7 +28,7 @@ pages/sections. Status key:
 - ✅ "Our Story" band removed from homepage
 - ✅ This Week Offer section added (real products, admin-selected via `isWeeklyOffer`)
 - ✅ Main Services We Provide (icon grid) added
-- ⬜ Chairman's Message (owner testimonial band)
+- ✅ Chairman's Message (owner testimonial band) added, right after Product Showcase
 - ⬜ CTA band
 - ⬜ Testimonials strip
 - ⬜ Gallery preview

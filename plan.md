@@ -16,9 +16,9 @@ clear exactly what goes where.
 | 1 | Hero (bakery-photo background, floating product cards) | exists — redesigned |
 | 2 | Feature links strip (Products / Custom Orders / Recipes & Tips) — overlaps the hero's bottom edge | exists — new |
 | 3 | Product showcase (horizontal scroll carousel) | exists — redesigned |
-| 4 | **This Week Offer** — one featured/discounted product, big photo, price, "Order Now" | exists — new |
-| 5 | **Main Services We Provide** — icon grid (Cakes, Pastries, Custom Orders, Fast Delivery), each with a short line + "Read More" | exists — new |
-| 6 | **Chairman's Message** — a quote/testimonial band with the chairman's photo and a short message, like a letter from ownership | **new** |
+| 4 | **Chairman's Message** — a quote/testimonial band with the chairman's photo and a short message, like a letter from ownership | exists — new |
+| 5 | **This Week Offer** — one featured/discounted product, big photo, price, "Order Now" | exists — new |
+| 6 | **Main Services We Provide** — icon grid (Cakes, Pastries, Custom Orders, Fast Delivery), each with a short line + "Read More" | exists — new |
 | 7 | **CTA band** — a bold call-to-action strip (e.g. "Order your celebration cake today") | **new** |
 | 8 | Testimonials strip — 3–4 customer quotes | planned |
 | 9 | Gallery preview — 6–8 recent photos, "See more" → `/gallery` | planned |

@@ -53,7 +53,7 @@ export function Footer() {
   return (
     <footer className="bg-[#0a0a0a] text-white">
       {/* ── Top CTA band ── */}
-      <div className="bg-primary">
+      {/* <div className="bg-primary">
         <div className="site-container flex flex-col items-center justify-between gap-6 py-10 sm:py-12 lg:flex-row">
           <div>
             <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
@@ -83,7 +83,7 @@ export function Footer() {
             </button>
           </form>
         </div>
-      </div>
+      </div> */}
 
       {/* ── Main footer grid ── */}
       <div className="site-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">

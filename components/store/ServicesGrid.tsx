@@ -54,7 +54,7 @@ export function ServicesGrid() {
         {/* Header Row */}
         <div className="flex flex-col justify-between gap-6 border-b border-stone-200 pb-8 md:flex-row md:items-end dark:border-stone-800">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-300">
+            <span style={{fontFamily: "var(--font-signature)"}} className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold  tracking-widest text-amber-700 dark:text-amber-300">
               <Sparkles className="h-3.5 w-3.5" /> What We Offer
             </span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
