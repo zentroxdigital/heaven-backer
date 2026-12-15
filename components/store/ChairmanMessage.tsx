@@ -21,7 +21,7 @@ export function ChairmanMessage() {
             <div className="relative mx-auto w-full max-w-[260px] md:mx-0">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-amber-900/15 bg-amber-50 shadow-md dark:border-amber-500/25 dark:bg-stone-800">
                 <Image
-                  src="https://images.unsplash.com/photo-1738566061874-2160e9f4a064?q=80&w=600&auto=format&fit=crop"
+                  src="/owner.jpg"
                   alt="Md. Kamal Hossain, Founder & Chairman, Heaven Bakers"
                   fill
                   sizes="(max-width: 768px) 260px, 260px"
@@ -50,14 +50,14 @@ export function ChairmanMessage() {
               </blockquote>
 
               <div className="mt-7 flex flex-col items-center justify-between gap-4 border-t border-amber-900/10 pt-5 sm:flex-row md:justify-start dark:border-stone-800">
-                <div>
+                {/* <div>
                   <p className="text-base font-extrabold tracking-tight text-stone-900 sm:text-lg dark:text-white">
                     Md. Kamal Hossain
                   </p>
                   <p className="text-sm font-semibold text-amber-800 dark:text-amber-400">
                     Founder &amp; Chairman, Heaven Bakers
                   </p>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

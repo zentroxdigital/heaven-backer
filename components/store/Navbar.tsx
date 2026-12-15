@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils";
 
 const PAGE_LINKS = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Branches", href: "/branches" },
-  { label: "Blog", href: "/blog" },
   { label: "Gallery", href: "/gallery" },
   { label: "FAQ", href: "/faq" },
-  { label: "About", href: "/about" },
+  
 ];
 
 const STORE_LINK = { label: "Store", href: "/products" };
